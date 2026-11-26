@@ -68,7 +68,7 @@ function buildHead(reg, url, titleAttr, descAttr, ogDescAttr, styleContent, faqM
     '<meta name="description"content="' + descAttr + '">' +
     '<meta name="author"content="F9XR Development Team">' +
     '<meta name="robots"content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">' +
-    '<meta name="theme-color"content="#212529">' +
+    '<meta name="theme-color"content="#1f1633">' +
     '<link rel="canonical"href="' + url + '">' +
     '<meta property="og:site_name"content="Troolify">' +
     '<meta property="og:locale"content="en_US">' +

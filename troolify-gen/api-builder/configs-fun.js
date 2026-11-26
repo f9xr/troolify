@@ -151,25 +151,25 @@ module.exports = [
     keywords: ["free games", "free game keys", "game giveaways", "free steam games", "free epic games", "beta keys", "free dlc", "in game loot", "giveaway tracker", "free pc games"],
     fields:
       '<style>' +
-      '.gw-card{display:flex;gap:14px;background:#1B2028;border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:12px;align-items:flex-start}' +
+      '.gw-card{display:flex;gap:14px;background:#150f23;border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:12px;align-items:flex-start}' +
       '.gw-thumb{width:120px;height:68px;object-fit:cover;border-radius:10px;border:1px solid var(--border);flex-shrink:0;background:#12161c}' +
       '.gw-body{flex:1;min-width:0}' +
       '.gw-title{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.35}' +
       '.gw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}' +
       '.gw-chip{border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--muted);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700}' +
       '.gw-chip.worth{color:#FCD34D;border-color:rgba(252,211,77,.35);background:rgba(252,211,77,.08)}' +
-      '.gw-chip.kind{color:#93C5FD;border-color:rgba(96,165,250,.35);background:rgba(59,130,246,.1)}' +
+      '.gw-chip.kind{color:#c8bff0;border-color:rgba(169,158,224,.35);background:rgba(121,98,140,.1)}' +
       '.gw-sub{font-size:12px;color:var(--faint);font-weight:600;margin-top:7px;display:flex;flex-wrap:wrap;gap:4px 14px}' +
-      '.gw-sub i{color:#60A5FA;margin-right:5px}' +
+      '.gw-sub i{color:#a99ee0;margin-right:5px}' +
       '.gw-how{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.55}' +
-      '.gw-how summary{cursor:pointer;font-weight:700;color:#93C5FD}' +
+      '.gw-how summary{cursor:pointer;font-weight:700;color:#c8bff0}' +
       '.gw-how p{margin:8px 0 0}' +
-      '.gw-claim{background:rgba(59,130,246,.16);border:1px solid rgba(96,165,250,.55);color:#93C5FD}' +
-      '.gw-sum{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(180deg,rgba(59,130,246,.14),rgba(59,130,246,.04));border:1px solid rgba(96,165,250,.3);border-radius:14px;padding:14px 16px}' +
-      '.gw-sum b{color:#93C5FD}' +
+      '.gw-claim{background:rgba(121,98,140,.16);border:1px solid rgba(169,158,224,.55);color:#c8bff0}' +
+      '.gw-sum{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(180deg,rgba(121,98,140,.14),rgba(121,98,140,.04));border:1px solid rgba(169,158,224,.3);border-radius:14px;padding:14px 16px}' +
+      '.gw-sum b{color:#c8bff0}' +
       '.gw-count{font-size:15px;font-weight:800;color:var(--ink)}' +
       '.gw-attr{font-size:11.5px;color:var(--faint);font-weight:700}' +
-      '.gw-attr a{color:#93C5FD}' +
+      '.gw-attr a{color:#c8bff0}' +
       '@media(max-width:560px){.gw-card{flex-direction:column}.gw-thumb{width:100%;height:auto;aspect-ratio:16/9}}' +
       '</style>' +
       '<div class="row3">' +
@@ -203,11 +203,11 @@ module.exports = [
     keywords: ["banana for scale", "convert to bananas", "banana converter", "smoot converter", "silly unit converter", "double decker bus converter", "fun units", "unusual units", "how many bananas", "banana measurement"],
     fields:
       '<style>' +
-      '.bn-hero{font-size:27px;font-weight:800;color:#6EE7B7;text-align:center;padding:4px 0 2px}' +
+      '.bn-hero{font-size:27px;font-weight:800;color:#c2ef4e;text-align:center;padding:4px 0 2px}' +
       '.bn-sent{text-align:center;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.5}' +
       '.bn-note{font-size:12.5px;color:var(--faint);line-height:1.55;margin-top:10px}' +
       '.bn-note b{color:var(--muted)}' +
-      '.bn-note a{color:#93C5FD}' +
+      '.bn-note a{color:#c8bff0}' +
       '</style>' +
       '<div class="row3">' +
       '<div class="field"><label for="val">Value</label><input type="number" id="val" step="any" value="1" placeholder="e.g. 330"></div>' +
@@ -238,7 +238,7 @@ module.exports = [
     privacyNote: '<b>Privacy note:</b> this tool is powered by the free public API hub api.tasta.space. Only the date and hemisphere you pick are sent there to compute the phase - Troolify stores nothing, but data does leave your device. The hub allows 30 requests per minute per visitor.',
     keywords: ["moon phase", "moon phase today", "lunar phase", "full moon date", "new moon calendar", "moon illumination", "waxing gibbous", "moon calendar", "tonight moon", "lunar cycle"],
     fields:
-      '<style>.bn-hero{font-size:23px;font-weight:800;color:#6EE7B7;text-align:center;padding:4px 0 2px;line-height:1.35}</style>' +
+      '<style>.bn-hero{font-size:23px;font-weight:800;color:#c2ef4e;text-align:center;padding:4px 0 2px;line-height:1.35}</style>' +
       '<div class="row2">' +
       '<div class="field"><label for="date">Date</label><input type="date" id="date"></div>' +
       '<div class="field"><label for="hemi">Hemisphere</label><select id="hemi"><option value="north">Northern</option><option value="south">Southern</option></select></div>' +
@@ -271,7 +271,7 @@ module.exports = [
       '.fc-name{font-size:23px;font-weight:800;color:var(--ink);line-height:1.25}' +
       '.fc-official{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}' +
       '.fc-flag{max-width:210px;width:100%;border-radius:10px;border:1px solid var(--border);display:block}' +
-      '.fc-motto{font-style:italic;font-size:16px;font-weight:700;color:#93C5FD;text-align:center;padding:8px 4px}' +
+      '.fc-motto{font-style:italic;font-size:16px;font-weight:700;color:#c8bff0;text-align:center;padding:8px 4px}' +
       '.fc-motto span{display:block;font-style:normal;font-size:12.5px;color:var(--faint);font-weight:600;margin-top:4px}' +
       '@media(max-width:560px){.fc-two{grid-template-columns:1fr}}' +
       '.fc-two{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}' +
@@ -302,11 +302,11 @@ module.exports = [
     keywords: ["antipode", "dig to the other side", "opposite side of earth", "antipodal point", "fall through earth", "time to fall through earth", "earth tunnel calculator", "antipode finder", "where would i come out", "through the earth"],
     fields:
       '<style>' +
-      '.dg-card{background:#1B2028;border:1px solid var(--border);border-radius:12px;padding:12px 14px}' +
-      '.dg-card h4{margin:0 0 8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#93C5FD}' +
+      '.dg-card{background:#150f23;border:1px solid var(--border);border-radius:12px;padding:12px 14px}' +
+      '.dg-card h4{margin:0 0 8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#c8bff0}' +
       '.dg-place{font-size:16px;font-weight:800;color:var(--ink)}' +
       '.dg-sub{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.5}' +
-      '.dg-verdict{font-size:17px;font-weight:800;color:#93C5FD;text-align:center;line-height:1.5;padding:10px 6px}' +
+      '.dg-verdict{font-size:17px;font-weight:800;color:#c8bff0;text-align:center;line-height:1.5;padding:10px 6px}' +
       '.dg-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
       '@media(max-width:560px){.dg-two{grid-template-columns:1fr}}' +
       '</style>' +
@@ -345,7 +345,7 @@ module.exports = [
     authorNote: AUTHOR,
     privacyNote: '<b>Privacy note:</b> this tool is powered by the free public API hub api.tasta.space. Only the date of birth you enter is sent there - Troolify stores nothing, but data does leave your device. The hub allows 30 requests per minute per visitor.',
     keywords: ["age calculator", "life stats", "seconds since birth", "full moons lived", "birthday statistics", "age on planets", "life in numbers", "heartbeats lived", "gigasecond", "milestone countdown"],
-    fields: '<style>.bn-hero{font-size:23px;font-weight:800;color:#6EE7B7;text-align:center;padding:4px 0 2px}</style><div class="field"><label for="born">Date of birth</label><input type="date" id="born" min="1900-01-01"></div>',
+    fields: '<style>.bn-hero{font-size:23px;font-weight:800;color:#c2ef4e;text-align:center;padding:4px 0 2px}</style><div class="field"><label for="born">Date of birth</label><input type="date" id="born" min="1900-01-01"></div>',
     actions: '<div class="actions" style="margin-top:16px"><button class="btn btn-primary" type="button" id="runBtn"><i class="fa-solid fa-cake-candles"></i>Show my life</button></div>',
     article: '<h2>Life Stats Calculator</h2><p>The Life Stats Calculator turns a birthday into a set of wonderfully useless numbers, computed by the free <a href="https://api.tasta.space/life" target="_blank" rel="noopener">Tasta Space</a> hub: your age in seconds and in full moons survived, kilometres travelled around the Sun and around the galaxy, estimated heartbeats and breaths, Fridays the 13th outlasted - and your age on every planet, from Mercury to Pluto. It finishes with your next planetary milestone and a countdown to it.</p><h2>How to Use</h2><ol><li><strong>Enter your date of birth</strong> - day, month and year.</li><li><strong>Click Show my life</strong> - the full dashboard appears instantly.</li><li><strong>Open a milestone certificate</strong> - each upcoming planetary birthday links to a printable certificate.</li></ol><h2>Why It Matters</h2><p>Numbers this large stop meaning anything at human scale - which is exactly the point. A billion seconds lands around age 31; a single orbit of the galaxy is a rounding error on your address. It is perspective, with a countdown.</p>',
     faq: [
@@ -369,7 +369,7 @@ module.exports = [
     authorNote: AUTHOR,
     privacyNote: '<b>Privacy note:</b> this tool is powered by the free public API hub api.tasta.space. Only the language you pick is sent there - Troolify stores nothing, but data does leave your device. The hub allows 30 requests per minute per visitor.',
     keywords: ["proverb generator", "proverb mashup", "mixed proverbs", "romanian proverbs", "english proverbs", "saying generator", "wisdom generator", "proverb mix", "funny proverbs", "fake proverbs"],
-    fields: '<style>.pb-src{background:#1B2028;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:13px;line-height:1.6;color:var(--muted)}.pb-src b{color:var(--ink)}.pb-src a{color:#93C5FD}</style><div class="field"><label for="lang">Language</label><select id="lang"><option value="en">English proverbs</option><option value="ro">Proverbe rom&acirc;ne&#537;ti</option></select></div>' +
+    fields: '<style>.pb-src{background:#150f23;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:13px;line-height:1.6;color:var(--muted)}.pb-src b{color:var(--ink)}.pb-src a{color:#c8bff0}</style><div class="field"><label for="lang">Language</label><select id="lang"><option value="en">English proverbs</option><option value="ro">Proverbe rom&acirc;ne&#537;ti</option></select></div>' +
       '<div class="field" style="margin-top:12px"><label for="seed">Seed (optional)</label><input type="text" id="seed" maxlength="64" placeholder="letters, digits, dashes or underscores - paste one from a permalink"></div>',
     actions: '<div class="actions" style="margin-top:16px"><button class="btn btn-primary" type="button" id="runBtn"><i class="fa-solid fa-quote-left"></i>Mash them up</button></div>',
     article: '<h2>Proverb Mashup Generator</h2><p>The Proverb Mashup Generator takes two real proverbs, keeps the first half of one and the second half of the other, and glues them into advice nobody ever gave. Both languages are served by the free <a href="https://api.tasta.space/proverbs" target="_blank" rel="noopener">Tasta Space</a> hub: Romanian proverbs from Wikiquote\'s sourced collection and English proverbs from the same well-kept list, each result linking straight back to both originals.</p><h2>How to Use</h2><ol><li><strong>Pick a language</strong> - English or Romanian.</li><li><strong>Click Mash them up</strong> - a new hybrid proverb appears with its two source proverbs underneath.</li><li><strong>Copy the mashup</strong> or its permalink - the permalink seed rebuilds the exact same mashup later.</li></ol><h2>Why It Matters</h2><p>Proverbs compress centuries of judgement into one line. Reassembling them shows how modular that wisdom really is - and produces perfect fake tradition for a talk, a slide or a story.</p>',

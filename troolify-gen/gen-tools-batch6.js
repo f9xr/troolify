@@ -317,8 +317,8 @@ add({
           tile.className = "result-tile";
           tile.style.display = "flex"; tile.style.flexWrap = "wrap"; tile.style.alignItems = "center"; tile.style.gap = "10px";
           var code = document.createElement("code");
-          code.style.background = "#1B2028"; code.style.border = "1px solid var(--border)"; code.style.borderRadius = "8px";
-          code.style.padding = "6px 10px"; code.style.fontSize = "12.5px"; code.style.color = "#93C5FD"; code.style.flex = "1"; code.style.minWidth = "220px";
+          code.style.background = "#150f23"; code.style.border = "1px solid var(--border)"; code.style.borderRadius = "8px";
+          code.style.padding = "6px 10px"; code.style.fontSize = "12.5px"; code.style.color = "#c8bff0"; code.style.flex = "1"; code.style.minWidth = "220px";
           code.textContent = r[0];
           var desc = document.createElement("div");
           desc.style.flex = "1"; desc.style.minWidth = "160px"; desc.style.fontSize = "13px"; desc.style.color = "var(--faint)";
@@ -389,7 +389,7 @@ add({
   keywords: ['keycode info', 'keycode lookup', 'javascript keycode', 'keycode chart', 'event.key', 'event.code', 'keydown keycode', 'keyboard event tester', 'keycode tool online', 'js key codes'],
   featureList: ['Live key reporting', 'event.key and event.code', 'Legacy keyCode / which', 'Key location shown', 'Modifier state', '100% client-side'],
   panel: panel.wrap('kc', 'fa-solid fa-keyboard', 'Keycode Info',
-    '<div id="kcZone"tabindex="0"role="button"aria-label="Press any key"style="border:2px dashed var(--border);border-radius:14px;padding:30px;text-align:center;cursor:pointer;background:#1B2028;color:var(--faint);font-size:15px;font-weight:700;outline:none">Click here, then press any key</div>' +
+    '<div id="kcZone"tabindex="0"role="button"aria-label="Press any key"style="border:2px dashed var(--border);border-radius:14px;padding:30px;text-align:center;cursor:pointer;background:#150f23;color:var(--faint);font-size:15px;font-weight:700;outline:none">Click here, then press any key</div>' +
     '<div class="result-grid"style="margin-top:14px">' +
     '<div class="result-tile"><span class="rt-label">event.key</span><div class="rt-value"id="kcKey"style="font-size:22px">-</div></div>' +
     '<div class="result-tile"><span class="rt-label">event.code</span><div class="rt-value"id="kcCode"style="font-size:22px">-</div></div>' +
@@ -484,7 +484,7 @@ add({
       var n = mtVal("mtDesc").length;
       var el = document.getElementById("mtCount");
       el.textContent = n + "/~160 chars" + (n > 160 ? " - too long" : n >= 120 && n <= 160 ? " - good" : " - aim for 140-160");
-      el.style.color = n > 160 ? "#F87171" : "#6EE7B7";
+      el.style.color = n > 160 ? "#fa7faa" : "#c2ef4e";
     }
     function run(){
       var title = mtVal("mtTitle");
@@ -523,7 +523,7 @@ add({
     ogDescWrap.className = "field";
     ogDescWrap.style.marginTop = "14px";
     ogDescWrap.style.gridColumn = "1/-1";
-    ogDescWrap.innerHTML = '<label for="mtOgDesc">og:description</label><textarea id="mtOgDesc"rows="2"style="background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;width:100%;box-sizing:border-box"spellcheck="false"placeholder="Defaults to meta description"></textarea>';
+    ogDescWrap.innerHTML = '<label for="mtOgDesc">og:description</label><textarea id="mtOgDesc"rows="2"style="background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;width:100%;box-sizing:border-box"spellcheck="false"placeholder="Defaults to meta description"></textarea>';
     document.getElementById("mtOgImage").closest(".row3").appendChild(ogDescWrap);
     var twWrap = document.createElement("div");
     twWrap.className = "row3";
@@ -871,7 +871,7 @@ add({
     '<div class="io-field"><label for="otSecret">Base32 secret</label><input id="otSecret"type="text"spellcheck="false"autocomplete="off"placeholder="JBSWY3DPEHPK3PXP"></div>' +
     '<div class="row3"style="margin-top:14px"><div class="field"><label for="otDigits">Digits</label><select id="otDigits"><option value="6"selected>6</option><option value="7">7</option><option value="8">8</option></select></div><div class="field"><label for="otPeriod">Period (seconds)</label><select id="otPeriod"><option value="30"selected>30</option><option value="60">60</option></select></div><div class="field"><label for="otAlgo">Algorithm</label><select id="otAlgo"><option value="SHA-1"selected>SHA-1</option><option value="SHA-256">SHA-256</option><option value="SHA-512">SHA-512</option></select></div></div>' +
     '<div class="result-card"style="margin-top:16px"><div class="result-grid"><div class="result-tile"style="grid-column:1/-1"><span class="rt-label">Current code</span><div class="rt-value"id="otCode"style="font-size:34px;letter-spacing:8px;font-variant-numeric:tabular-nums">------</div><div class="rt-sub"id="otLeft"></div></div></div></div>' +
-    '<div class="row3"style="margin-top:16px"><div class="field"><label for="otCheck">Code to validate</label><input id="otCheck"type="text"inputmode="numeric"spellcheck="false"autocomplete="off"placeholder="Paste a code"></div><div class="field"style="grid-column:1/3"><label for="otResult">Validation result</label><textarea id="otResult"readonly rows="3"style="min-height:64px;resize:none;background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13.5px;width:100%;box-sizing:border-box"placeholder="Valid, expired or incorrect…"></textarea></div></div>' +
+    '<div class="row3"style="margin-top:16px"><div class="field"><label for="otCheck">Code to validate</label><input id="otCheck"type="text"inputmode="numeric"spellcheck="false"autocomplete="off"placeholder="Paste a code"></div><div class="field"style="grid-column:1/3"><label for="otResult">Validation result</label><textarea id="otResult"readonly rows="3"style="min-height:64px;resize:none;background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13.5px;width:100%;box-sizing:border-box"placeholder="Valid, expired or incorrect…"></textarea></div></div>' +
     '<div class="actions"><button class="btn btn-ghost"type="button"id="otAuto"><i class="fa-solid fa-dice"></i>Random secret</button><button class="btn btn-ghost"type="button"id="otVal"><i class="fa-solid fa-check"></i>Validate code</button></div>' +
     panel.actions('ot', 'Generate code') ),
   css: '.ot-panel textarea{min-height:100px}',
@@ -1014,7 +1014,7 @@ add({
   featureList: ['Drag & drop encoding', 'Data URL or raw base64', 'Decode back to a file', 'Filestem from MIME type', 'Runs on large files', '100% client-side'],
   panel: panel.wrap('bf', 'fa-solid fa-file-arrow-up', 'Base64 File Converter',
     '<div class="field"><label for="bfMode">Output format</label><select id="bfMode"><option value="dataurl"selected>Data URL (data:...)</option><option value="raw">Raw base64</option></select></div>' +
-    '<div class="field"style="margin-top:12px"><input id="bfFile"type="file"style="padding:8px"><div id="bfDrop"style="border:2px dashed var(--border);border-radius:14px;padding:22px;text-align:center;margin-top:8px;color:var(--faint);cursor:pointer;background:#1B2028;font-weight:700;font-size:14px">Drop a file here or click to choose</div></div>' +
+    '<div class="field"style="margin-top:12px"><input id="bfFile"type="file"style="padding:8px"><div id="bfDrop"style="border:2px dashed var(--border);border-radius:14px;padding:22px;text-align:center;margin-top:8px;color:var(--faint);cursor:pointer;background:#150f23;font-weight:700;font-size:14px">Drop a file here or click to choose</div></div>' +
     '<div class="io-field"style="margin-top:14px"><label for="bfOut">Encoded output</label><textarea id="bfOut"readonly spellcheck="false"placeholder="Data URL or base64 appears here…"></textarea></div>' +
     '<div class="io-grid two"style="margin-top:14px"><div class="io-field"><label for="bfDec">Decode base64 / data URL</label><textarea id="bfDec"spellcheck="false"style="min-height:90px"placeholder="Paste base64 or a data URL, then press Save decoded file…"></textarea></div><div class="io-field"><label for="bfName">Output file name</label><input id="bfName"type="text"spellcheck="false"placeholder="download"></div></div>' +
     '<div class="actions"><button class="btn btn-ghost"type="button"id="bfSave"><i class="fa-solid fa-download"></i>Save decoded file</button></div>' +

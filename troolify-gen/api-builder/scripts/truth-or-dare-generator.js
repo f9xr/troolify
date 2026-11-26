@@ -7,7 +7,7 @@ function pickMode(){
 }
 runBtn.addEventListener("click",function(){
   if(this.disabled)return;var restore=busify(this);lastP="";
-  var m=pickMode();var tag=(m==="truth")?'<span style="color:#6EE7B7">Truth</span>':'<span style="color:#FCA5A5">Dare</span>';
+  var m=pickMode();var tag=(m==="truth")?'<span style="color:#c2ef4e">Truth</span>':'<span style="color:#FCA5A5">Dare</span>';
   apiGet("/api/game/"+m,function(d){
     lastP=apiText(d,["prompt","text","question","result"]);lastMode=m;
     $("results").innerHTML=

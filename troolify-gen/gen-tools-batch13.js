@@ -57,7 +57,7 @@ function stdArticle(s, sections, steps, tips, faq, conclusion) {
     'Phone Parser & Formatter - Parse & Format Phone Numbers',
     ['phone', 'parser', 'formatter', 'e164', 'international', 'format', 'number', 'msisdn']);
 
-  s.css = '.pp-out{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}.pp-copiable{cursor:pointer}.pp-copiable:hover{border-color:rgba(96,165,250,.45)}';
+  s.css = '.pp-out{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}.pp-copiable{cursor:pointer}.pp-copiable:hover{border-color:rgba(169,158,224,.45)}';
   s.panel = panel.wrap('pp', 'fa-solid fa-phone', 'Phone number',
     '<div class="field" style="max-width:520px"><label for="ppIn">Phone number (any format)</label>' +
     '<input id="ppIn" placeholder="+1 (555) 123-4567 or 020 7946 0958" autocomplete="off"></div>' +
@@ -423,7 +423,7 @@ document.getElementById("slClear").addEventListener("click",function(){_slIn.val
     'Quick MIME type lookup by extension or name. Search hundreds of common MIME types free online.',
     'MIME Types - File Extension to MIME Type Lookup',
     ['mime', 'mimetype', 'content-type', 'extension', 'file type', 'lookup', 'reference']);
-  s.css = '.mt-list{margin-top:12px;display:grid;gap:6px;max-height:420px;overflow-y:auto}.mt-row{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:13.5px;cursor:pointer}.mt-row:hover{border-color:rgba(96,165,250,.4)}.mt-row b{color:#93C5FD;font-family:ui-monospace,Menlo,monospace;font-weight:700}.mt-row span{color:var(--muted);font-family:ui-monospace,Menlo,monospace}';
+  s.css = '.mt-list{margin-top:12px;display:grid;gap:6px;max-height:420px;overflow-y:auto}.mt-row{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:13.5px;cursor:pointer}.mt-row:hover{border-color:rgba(169,158,224,.4)}.mt-row b{color:#c8bff0;font-family:ui-monospace,Menlo,monospace;font-weight:700}.mt-row span{color:var(--muted);font-family:ui-monospace,Menlo,monospace}';
   s.panel = panel.wrap('mt', 'fa-solid fa-file-code', 'MIME type search',
     '<div class="field" style="max-width:460px"><label for="mtQ">File extension or MIME type</label><input id="mtQ" placeholder="pdf, image/, video/mp4" autocomplete="off"></div>' +
     '<div class="mt-list" id="mtList"></div>' +
@@ -541,7 +541,7 @@ _adRun();`;
     '<div class="spg-form">' +
     '<div class="field"><label for="spW">Width (px)</label><input id="spW" type="number" value="640" min="16" max="4096"></div>' +
     '<div class="field"><label for="spH">Height (px)</label><input id="spH" type="number" value="360" min="16" max="4096"></div>' +
-    '<div class="field"><label for="spBg">Background</label><input id="spBg" type="color" value="#3B82F6"></div>' +
+    '<div class="field"><label for="spBg">Background</label><input id="spBg" type="color" value="#79628c"></div>' +
     '<div class="field"><label for="spFg">Text color</label><input id="spFg" type="color" value="#FFFFFF"></div>' +
     '<div class="field"><label for="spFs">Font size</label><input id="spFs" type="number" value="32" min="8" max="200"></div>' +
     '<div class="field"><label for="spTxt">Label</label><input id="spTxt" value="640 x 360" maxlength="60"></div>' +
@@ -596,7 +596,7 @@ _spBuild();`;
     'Browse and copy emojis with search, categories and recents. Free online emoji picker, works offline.',
     'Emoji Picker - Search, Browse & Copy Emojis',
     ['emoji', 'picker', 'emoticon', 'smiley', 'copy', 'search', 'unicode']);
-  s.css = '.ep-cats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;max-height:380px;overflow-y:auto;padding:4px}.ep-grid button{font-size:26px;line-height:1;background:none;border:1px solid transparent;border-radius:10px;padding:7px;cursor:pointer}.ep-grid button:hover{background:rgba(59,130,246,.15);border-color:rgba(96,165,250,.35)}.ep-chip{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer}.ep-chip.active{background:rgba(59,130,246,.2);border-color:rgba(96,165,250,.5);color:#93C5FD}';
+  s.css = '.ep-cats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;max-height:380px;overflow-y:auto;padding:4px}.ep-grid button{font-size:26px;line-height:1;background:none;border:1px solid transparent;border-radius:10px;padding:7px;cursor:pointer}.ep-grid button:hover{background:rgba(121,98,140,.15);border-color:rgba(169,158,224,.35)}.ep-chip{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer}.ep-chip.active{background:rgba(121,98,140,.2);border-color:rgba(169,158,224,.5);color:#c8bff0}';
   s.panel = panel.wrap('ep', 'fa-solid fa-face-smile', 'Emoji library',
     '<div class="field" style="max-width:420px"><label for="epQ">Search</label><input id="epQ" placeholder="cat, heart, flag..." autocomplete="off"></div>' +
     '<div class="ep-cats" id="epCats"></div>' +
@@ -747,7 +747,7 @@ document.getElementById("crClear").addEventListener("click",function(){_crStopTr
     'Edit HTML with a simple WYSIWYG toolbar - bold, lists, links and more with live HTML output.',
     'HTML WYSIWYG Editor - Rich Text to HTML',
     ['html', 'editor', 'wysiwyg', 'rich text', 'contenteditable', 'toolbar', 'format']);
-  s.css = '.we-toolbar{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border:1px solid var(--border);border-bottom:none;border-radius:12px 12px 0 0;background:rgba(255,255,255,.03)}.we-toolbar button{min-width:34px;height:32px;border-radius:8px;border:1px solid transparent;background:none;color:var(--ink);cursor:pointer;font-size:13px}.we-toolbar button:hover{background:rgba(59,130,246,.15)}.we-surface{min-height:220px;border:1px solid var(--border);border-radius:0 0 12px 12px;padding:14px;background:#1B2028;outline:none;line-height:1.6}.we-surface:focus{border-color:var(--accent)}.we-src{width:100%;min-height:220px;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);border-radius:0 0 12px 12px;color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:14px;resize:vertical;display:none}';
+  s.css = '.we-toolbar{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border:1px solid var(--border);border-bottom:none;border-radius:12px 12px 0 0;background:rgba(255,255,255,.03)}.we-toolbar button{min-width:34px;height:32px;border-radius:8px;border:1px solid transparent;background:none;color:var(--ink);cursor:pointer;font-size:13px}.we-toolbar button:hover{background:rgba(121,98,140,.15)}.we-surface{min-height:220px;border:1px solid var(--border);border-radius:0 0 12px 12px;padding:14px;background:#150f23;outline:none;line-height:1.6}.we-surface:focus{border-color:var(--accent)}.we-src{width:100%;min-height:220px;box-sizing:border-box;background:#150f23;border:1px solid var(--border);border-radius:0 0 12px 12px;color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:14px;resize:vertical;display:none}';
   s.panel = panel.wrap('we', 'fa-solid fa-code', 'WYSIWYG editor',
     '<div class="we-toolbar" id="weBar">' +
     '<button type="button" data-cmd="bold" title="Bold"><b>B</b></button>' +
@@ -896,7 +896,7 @@ _yjIn.addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.ctrlKey||e.m
     'Generate crontab schedule expressions with common presets, human-readable descriptions and next run times.',
     'Crontab Generator - Build Cron Schedules Visually',
     ['crontab', 'cron', 'schedule', 'generator', 'linux', 'job', 'expression']);
-  s.css = '.cg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.cg-out{margin-top:14px;background:#0D1117;border:1px solid var(--border);border-radius:12px;padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:16px;color:#93C5FD;word-break:break-all}.cg-next{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.7}';
+  s.css = '.cg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.cg-out{margin-top:14px;background:#0D1117;border:1px solid var(--border);border-radius:12px;padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:16px;color:#c8bff0;word-break:break-all}.cg-next{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.7}';
   s.panel = panel.wrap('cg', 'fa-solid fa-clock', 'Cron schedule builder',
     '<div class="cg-grid">' +
     '<div class="field"><label for="cgMin">Minute (0-59)</label><input id="cgMin" value="0" autocomplete="off"></div>' +

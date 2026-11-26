@@ -16,7 +16,7 @@ function add(spec) { TOOLS.push(spec); }
 /* ---- small shared output textarea snippet ---- */
 function outArea(id, label, hint) {
   return '<div class="result-card"><div class="result-grid"><div class="result-tile"style="grid-column:1/-1"><span class="rt-label">' + label + '</span>' +
-    '<textarea id="' + id + '"readonly spellcheck="false"style="min-height:110px;width:100%;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;margin-top:6px"aria-label="' + (hint || label) + '"placeholder="Output appears here"></textarea></div></div></div>';
+    '<textarea id="' + id + '"readonly spellcheck="false"style="min-height:110px;width:100%;box-sizing:border-box;background:#150f23;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;margin-top:6px"aria-label="' + (hint || label) + '"placeholder="Output appears here"></textarea></div></div></div>';
 }
 
 /* ========================================================================
@@ -37,8 +37,8 @@ add({
     '</div>' +
     '<div class="actions"><button class="btn btn-primary"type="button"id="baGo"><i class="fa-solid fa-key"></i>Generate header</button>' +
     '<button class="rt-btn"type="button"id="baCopy"><i class="fa-solid fa-copy"></i>Copy header</button></div>' +
-    '<div class="field"style="margin:12px 0"><label for="baOut">Authorization header value</label><input id="baOut"readonly type="text"spellcheck="false"style="width:100%;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px"></div>' +
-    '<div class="field"style="margin:12px 0"><label for="baCurl">curl example</label><input id="baCurl"readonly type="text"spellcheck="false"style="width:100%;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px"></div>'),
+    '<div class="field"style="margin:12px 0"><label for="baOut">Authorization header value</label><input id="baOut"readonly type="text"spellcheck="false"style="width:100%;box-sizing:border-box;background:#150f23;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px"></div>' +
+    '<div class="field"style="margin:12px 0"><label for="baCurl">curl example</label><input id="baCurl"readonly type="text"spellcheck="false"style="width:100%;box-sizing:border-box;background:#150f23;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px"></div>'),
   css: '',
   js: `
     var CH="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -268,7 +268,7 @@ add({
         var spki=await crypto.subtle.exportKey("spki",kp.publicKey);
         var pkcs8=await crypto.subtle.exportKey("pkcs8",kp.privateKey);
         document.getElementById("rsaPub").value=pem(spki,"PUBLIC KEY");
-        var pv=document.getElementById("rsaPriv");if(!pv){pv=document.createElement("textarea");pv.id="rsaPriv";pv.readOnly=true;pv.spellcheck=false;pv.setAttribute("aria-label","RSA private key PEM");pv.style.cssText="min-height:170px;width:100%;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;margin-top:6px";var t=document.querySelector(".rsa-panel");t.insertBefore(pv,t.querySelector("textarea").nextSibling);}
+        var pv=document.getElementById("rsaPriv");if(!pv){pv=document.createElement("textarea");pv.id="rsaPriv";pv.readOnly=true;pv.spellcheck=false;pv.setAttribute("aria-label","RSA private key PEM");pv.style.cssText="min-height:170px;width:100%;box-sizing:border-box;background:#150f23;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;margin-top:6px";var t=document.querySelector(".rsa-panel");t.insertBefore(pv,t.querySelector("textarea").nextSibling);}
         pv.value=pem(pkcs8,"PRIVATE KEY");
         document.querySelector(".rsa-panel .proc-line span").textContent="Pair generated in this browser ("+bits+" bit).";
       }catch(e){document.querySelector(".rsa-panel .proc-line span").textContent="Generation failed: "+e.message;}
@@ -347,9 +347,9 @@ add({
       co.textContent=COUNTRY[cc]||cc;
       ck.textContent=iban.substr(2,2);
       bb.textContent=(iban.length>4)?iban.substr(4):'-';
-      if(!validLength(iban)){st.textContent='Wrong length: '+iban.length+' (expected '+IBAN_LEN[cc]+')';st.style.color='#F87171';return;}
+      if(!validLength(iban)){st.textContent='Wrong length: '+iban.length+' (expected '+IBAN_LEN[cc]+')';st.style.color='#fa7faa';return;}
       var rearr=iban.substr(4)+iban.substr(0,4);
-      if(mod97(rearr)===1){st.textContent='Valid IBAN';st.style.color='#4ADE80';}else{st.textContent='Check digits failed (MOD-97)';st.style.color='#F87171';}
+      if(mod97(rearr)===1){st.textContent='Valid IBAN';st.style.color='#4ADE80';}else{st.textContent='Check digits failed (MOD-97)';st.style.color='#fa7faa';}
     }
     document.getElementById("ibGo").addEventListener("click",run);
     document.getElementById("ibIn").addEventListener("input",run);

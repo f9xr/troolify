@@ -41,20 +41,20 @@ function safeUrl(u) {
 const CSS = `<style>
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:12.5px;font-weight:700;color:var(--muted)}
-.field input,.field select,.field textarea{background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;outline:none;width:100%;box-sizing:border-box}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.field input,.field select,.field textarea{background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:600;outline:none;width:100%;box-sizing:border-box}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(121,98,140,.15)}
 .field textarea{resize:vertical;min-height:96px;line-height:1.5}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .row4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
 @media(max-width:640px){.row2,.row3,.row4{grid-template-columns:1fr}}
-.result-card{background:linear-gradient(180deg,rgba(59,130,246,.12),rgba(59,130,246,.03));border:1px solid rgba(96,165,250,.25);border-radius:14px;padding:18px;margin-top:18px}
+.result-card{background:linear-gradient(180deg,rgba(121,98,140,.12),rgba(121,98,140,.03));border:1px solid rgba(169,158,224,.25);border-radius:14px;padding:18px;margin-top:18px}
 .result-row{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;font-size:14px}
 .result-row+.result-row{border-top:1px dashed rgba(255,255,255,.08)}
-.result-row b{color:#93C5FD;font-weight:800;text-align:right}
-.result-row.hero-row b{color:#6EE7B7}
+.result-row b{color:#c8bff0;font-weight:800;text-align:right}
+.result-row.hero-row b{color:#c2ef4e}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-.rt-btn{background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.rt-btn{background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .rt-btn:hover{border-color:var(--accent);color:#fff}
 .opt-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .opt-chk{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
@@ -66,34 +66,34 @@ const CSS = `<style>
 .proc-line{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--faint);font-weight:600;margin-top:14px}
 .note{font-size:12.5px;color:var(--faint);line-height:1.5;margin-top:10px}
 .note b{color:var(--muted)}
-.netnote{border:1px dashed rgba(96,165,250,.45);background:rgba(59,130,246,.07);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.55;color:var(--muted);margin:16px 0 6px}
-.netnote b{color:#93C5FD}
+.netnote{border:1px dashed rgba(169,158,224,.45);background:rgba(121,98,140,.07);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.55;color:var(--muted);margin:16px 0 6px}
+.netnote b{color:#c8bff0}
 .res-phase{text-align:center;padding:22px 10px;color:var(--faint);font-weight:600;font-size:13.5px}
 .res-err{border:1px solid rgba(248,113,113,.35);background:rgba(248,113,113,.08);color:#FCA5A5;border-radius:12px;padding:14px;font-size:13.5px;line-height:1.5;text-align:center;font-weight:600}
 .media-host{text-align:center;margin-top:14px}
 .media-prev{max-width:100%;max-height:430px;border-radius:14px;border:1px solid var(--border);display:inline-block}
 .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{border:1px solid var(--border);background:#1B2028;color:var(--muted);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
-.chip:hover{border-color:rgba(59,130,246,.5);color:var(--ink)}
-.chip.active{background:rgba(59,130,246,.16);border-color:rgba(59,130,246,.65);color:#93C5FD}
+.chip{border:1px solid var(--border);background:#150f23;color:var(--muted);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+.chip:hover{border-color:rgba(121,98,140,.5);color:var(--ink)}
+.chip.active{background:rgba(121,98,140,.16);border-color:rgba(121,98,140,.65);color:#c8bff0}
 .quote-body{font-size:1.12rem;font-weight:700;color:var(--ink);line-height:1.55;font-style:normal;text-align:center;padding:10px 6px 4px}
-.quote-body i{color:#60A5FA;margin-right:6px}
+.quote-body i{color:#a99ee0;margin-right:6px}
 .quote-author{text-align:center;color:var(--muted);font-weight:800;font-size:13.5px;margin:8px 0 4px}
 .gh-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(min-width:720px){.gh-grid{grid-template-columns:repeat(4,1fr)}}
 .gh-stat{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.02)}
-.gh-stat b{font-size:18px;font-weight:800;color:#93C5FD;display:block}
+.gh-stat b{font-size:18px;font-weight:800;color:#c8bff0;display:block}
 .gh-stat span{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
 .gh-head{display:flex;gap:14px;align-items:center;justify-content:center;text-align:left;margin-bottom:14px}
-.gh-avatar{width:64px;height:64px;border-radius:50%;border:2px solid rgba(59,130,246,.6);object-fit:cover}
+.gh-avatar{width:64px;height:64px;border-radius:50%;border:2px solid rgba(121,98,140,.6);object-fit:cover}
 .gh-name{font-size:19px;font-weight:800;color:var(--ink)}
 .gh-login{font-size:13px;color:var(--faint);font-weight:600}
 .gh-bio{font-size:12.5px;color:var(--muted);margin-top:4px;max-width:340px}
-.sh-link{display:flex;gap:8px;align-items:center;background:#1B2028;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:12px}
+.sh-link{display:flex;gap:8px;align-items:center;background:#150f23;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:12px}
 .sh-link input{flex:1;background:transparent;border:none;color:var(--ink);font-size:14px;font-weight:700;outline:none;min-width:0}
 .meme-title{font-size:15px;font-weight:800;color:var(--ink);text-align:center;margin:12px 4px 4px}
 .meme-meta{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--faint);font-weight:700;flex-wrap:wrap}
-.meme-meta i{color:#60A5FA;margin-right:4px}
+.meme-meta i{color:#a99ee0;margin-right:4px}
 </style>`;
 
 const HELPERS = `
@@ -329,7 +329,7 @@ function page(cfg, scriptSrc) {
     '<meta name="description" content="' + esc(cfg.desc) + '">\n' +
     '<meta name="author" content="F9XR Development Team">\n' +
     '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">\n' +
-    '<meta name="theme-color" content="#212529">\n' +
+    '<meta name="theme-color" content="#1f1633">\n' +
     '<link rel="canonical" href="' + canonical + '">\n' +
     '<meta property="og:site_name" content="Troolify">\n<meta property="og:locale" content="en_US">\n' +
     '<meta property="og:title" content="' + esc(cfg.toolTitle) + '">\n' +
@@ -360,11 +360,11 @@ function page(cfg, scriptSrc) {
     '<link rel="stylesheet" href="../../assets/css/seo-article.css">\n' +
     CSS + "\n" + HEAD_EXTRAS + "</head>\n" +
     '<body data-layout="tool">\n' +
-    '<noscript>\n    <nav aria-label="Primary" style="position:static;display:block;padding:1rem 1.5rem;background:#212529;border-bottom:1px solid #343A40;text-align:center;font-size:0.9rem;">\n' +
-    '        <a href="../../index.html" style="color:#F8F9FA;margin:0 0.75rem;text-decoration:none;">Home</a>\n' +
-    '        <a href="../../tools/index.html" style="color:#F8F9FA;margin:0 0.75rem;text-decoration:none;">Tools</a>\n' +
-    '        <a href="../../pages/about.html" style="color:#F8F9FA;margin:0 0.75rem;text-decoration:none;">About</a>\n' +
-    '        <a href="../../pages/contact.html" style="color:#F8F9FA;margin:0 0.75rem;text-decoration:none;">Contact</a>\n' +
+    '<noscript>\n    <nav aria-label="Primary" style="position:static;display:block;padding:1rem 1.5rem;background:#1f1633;border-bottom:1px solid #150f23;text-align:center;font-size:0.9rem;">\n' +
+    '        <a href="../../index.html" style="color:#ffffff;margin:0 0.75rem;text-decoration:none;">Home</a>\n' +
+    '        <a href="../../tools/index.html" style="color:#ffffff;margin:0 0.75rem;text-decoration:none;">Tools</a>\n' +
+    '        <a href="../../pages/about.html" style="color:#ffffff;margin:0 0.75rem;text-decoration:none;">About</a>\n' +
+    '        <a href="../../pages/contact.html" style="color:#ffffff;margin:0 0.75rem;text-decoration:none;">Contact</a>\n' +
     '    </nav>\n</noscript>\n' +
     '<main class="tool-main">\n  <div class="container">\n' +
     '    <div class="tool-head hero">\n' +

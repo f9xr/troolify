@@ -16,7 +16,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CSS = `
 .eoq, .eoq * { box-sizing: border-box; }
 .eoq {
-  --ink:#F8F9FA; --paper:#1B2028; --muted:#ADB5BD; --line:#495057; --err:#F87171; --accent:#3B82F6;
+  --ink:#ffffff; --paper:#150f23; --muted:#bdb8c0; --line:#362d59; --err:#fa7faa; --accent:#79628c;
   font-family: var(--font), system-ui, -apple-system, 'Segoe UI', sans-serif;
   color:var(--ink); max-width:1200px; margin:0 auto; padding:1rem; line-height:1.5;
 }
@@ -30,7 +30,7 @@ const CSS = `
   width:100%; padding:.7rem .85rem; font:inherit; color:var(--ink); background:var(--paper);
   border:1.5px solid var(--line); border-radius:10px; transition:border-color .2s, box-shadow .2s;
 }
-.eoq-field input:focus, .eoq-field select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(59,130,246,.2); }
+.eoq-field input:focus, .eoq-field select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(121,98,140,.2); }
 .eoq-field.invalid input { border-color:var(--err); }
 .eoq-hint { color:var(--muted); font-size:.78rem; margin-top:.25rem; }
 .eoq-error { color:var(--err); font-size:.8rem; margin-top:.25rem; }
@@ -42,9 +42,9 @@ const CSS = `
   border:1.5px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink); transition:transform .15s, background .2s, border-color .2s; }
 .eoq-btn:active { transform:scale(.97); }
 .eoq-btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-.eoq-btn.primary:hover { background:#2563EB; border-color:#2563EB; }
+.eoq-btn.primary:hover { background:#422082; border-color:#422082; }
 .eoq-btn.ghost:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
-.eoq-hero { background:linear-gradient(135deg, rgba(59,130,246,.22), rgba(16,185,129,.1)); border:1px solid rgba(96,165,250,.28);
+.eoq-hero { background:linear-gradient(135deg, rgba(121,98,140,.22), rgba(194,239,78,.1)); border:1px solid rgba(169,158,224,.28);
   border-radius:14px; padding:1.5rem; text-align:center; animation:eoq-pop .45s ease both; }
 .eoq-hero small { text-transform:uppercase; letter-spacing:.12em; opacity:.8; font-size:.75rem; }
 .eoq-hero .eoq-big { font-size:clamp(1.9rem,6vw,3rem); font-weight:800; margin:.25rem 0; word-break:break-word; }
@@ -60,8 +60,8 @@ const CSS = `
 .eoq-chart { width:100%; height:auto; display:block; background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:12px; }
 .eoq-legend { display:flex; gap:1rem; font-size:.85rem; margin-top:.6rem; flex-wrap:wrap; color:var(--muted); }
 .eoq-legend span::before { content:''; display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:.4rem; vertical-align:-1px; }
-.eoq-legend .t::before { background:#3B82F6; }
-.eoq-legend .o::before { background:#34D399; }
+.eoq-legend .t::before { background:#79628c; }
+.eoq-legend .o::before { background:#c2ef4e; }
 .eoq-legend .h::before { background:#F59E0B; }
 .eoq-steps { counter-reset:step; list-style:none; padding:0; margin:0; }
 .eoq-steps li { position:relative; padding:0 0 1.1rem 3rem; }
@@ -77,10 +77,10 @@ const CSS = `
 .eoq-table { width:100%; border-collapse:collapse; font-size:.85rem; min-width:520px; }
 .eoq-table th, .eoq-table td { padding:.55rem .75rem; text-align:right; border-bottom:1px solid rgba(255,255,255,.08); }
 .eoq-table th:first-child, .eoq-table td:first-child { text-align:left; }
-.eoq-table th { position:sticky; top:0; background:#212529; }
+.eoq-table th { position:sticky; top:0; background:#1f1633; }
 .eoq-table tr.best td { background:rgba(52,211,153,.12); font-weight:700; }
 .eoq-save { border:1px solid rgba(52,211,153,.35); background:rgba(52,211,153,.1); border-radius:14px; padding:1.1rem 1.25rem; margin-top:1rem; }
-.eoq-save h3 { margin:0 0 .4rem; font-size:1.05rem; display:flex; align-items:center; gap:.5rem; color:#34D399; }
+.eoq-save h3 { margin:0 0 .4rem; font-size:1.05rem; display:flex; align-items:center; gap:.5rem; color:#c2ef4e; }
 .eoq-save p { margin:.2rem 0; color:var(--muted); font-size:.92rem; }
 .eoq-empty { text-align:center; padding:2.5rem 1rem; color:var(--muted); }
 .eoq-empty i { font-size:2.2rem; color:var(--accent); margin-bottom:.75rem; display:block; }
@@ -268,29 +268,29 @@ const JS = `
     var yTicks = '';
     [0, 0.5, 1].forEach(function (f) {
       var v = yMax * f, y = Y(v);
-      yTicks += '<line x1="' + PL + '" y1="' + y.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y.toFixed(1) + '" stroke="#495057" stroke-width="1" stroke-dasharray="3 4"/>' +
-        '<text x="' + (PL - 8) + '" y="' + (y + 4).toFixed(1) + '" fill="#ADB5BD" font-size="11" text-anchor="end">' + compact(v) + '</text>';
+      yTicks += '<line x1="' + PL + '" y1="' + y.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y.toFixed(1) + '" stroke="#362d59" stroke-width="1" stroke-dasharray="3 4"/>' +
+        '<text x="' + (PL - 8) + '" y="' + (y + 4).toFixed(1) + '" fill="#bdb8c0" font-size="11" text-anchor="end">' + compact(v) + '</text>';
     });
     var xTicks = '';
     [qMin, d.eoq, qMax].forEach(function (q) {
-      xTicks += '<line x1="' + X(q).toFixed(1) + '" y1="' + (PT + ph) + '" x2="' + X(q).toFixed(1) + '" y2="' + (PT + ph + 5) + '" stroke="#ADB5BD" stroke-width="1"/>' +
-        '<text x="' + X(q).toFixed(1) + '" y="' + (PT + ph + 19) + '" fill="#ADB5BD" font-size="11" text-anchor="middle">' + compact(q) + '</text>';
+      xTicks += '<line x1="' + X(q).toFixed(1) + '" y1="' + (PT + ph) + '" x2="' + X(q).toFixed(1) + '" y2="' + (PT + ph + 5) + '" stroke="#bdb8c0" stroke-width="1"/>' +
+        '<text x="' + X(q).toFixed(1) + '" y="' + (PT + ph + 19) + '" fill="#bdb8c0" font-size="11" text-anchor="middle">' + compact(q) + '</text>';
     });
     return '<svg class="eoq-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Total inventory cost against order quantity, minimised at the economic order quantity of ' + num(d.eoq, 1) + ' units">' +
       '<defs><linearGradient id="eoqFill" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#3B82F6" stop-opacity=".22"/><stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/></linearGradient></defs>' +
+      '<stop offset="0%" stop-color="#79628c" stop-opacity=".22"/><stop offset="100%" stop-color="#79628c" stop-opacity="0"/></linearGradient></defs>' +
       yTicks +
       '<path d="' + area + '" fill="url(#eoqFill)"/>' +
-      '<path d="' + path('oc') + '" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="6 4"/>' +
+      '<path d="' + path('oc') + '" fill="none" stroke="#c2ef4e" stroke-width="2" stroke-dasharray="6 4"/>' +
       '<path d="' + path('hc') + '" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 4"/>' +
-      '<path d="' + tcPath + '" fill="none" stroke="#3B82F6" stroke-width="3" stroke-linejoin="round"/>' +
-      '<line x1="' + mx.toFixed(1) + '" y1="' + PT + '" x2="' + mx.toFixed(1) + '" y2="' + (PT + ph) + '" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="4 4"/>' +
-      '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="6" fill="#3B82F6" stroke="#F8F9FA" stroke-width="2"/>' +
-      '<text x="' + mx.toFixed(1) + '" y="' + (PT + 13) + '" fill="#93C5FD" font-size="12" font-weight="700" text-anchor="middle">EOQ ' + num(d.eoq, 0) + '</text>' +
+      '<path d="' + tcPath + '" fill="none" stroke="#79628c" stroke-width="3" stroke-linejoin="round"/>' +
+      '<line x1="' + mx.toFixed(1) + '" y1="' + PT + '" x2="' + mx.toFixed(1) + '" y2="' + (PT + ph) + '" stroke="#c8bff0" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+      '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="6" fill="#79628c" stroke="#ffffff" stroke-width="2"/>' +
+      '<text x="' + mx.toFixed(1) + '" y="' + (PT + 13) + '" fill="#c8bff0" font-size="12" font-weight="700" text-anchor="middle">EOQ ' + num(d.eoq, 0) + '</text>' +
       xTicks +
-      '<line x1="' + PL + '" y1="' + (PT + ph) + '" x2="' + (W - PR) + '" y2="' + (PT + ph) + '" stroke="#ADB5BD" stroke-width="1.5"/>' +
-      '<text x="' + (PL + pw / 2).toFixed(1) + '" y="' + (H - 8) + '" fill="#ADB5BD" font-size="11" text-anchor="middle">Order quantity (units)</text>' +
-      '<text x="14" y="' + (PT + ph / 2) + '" fill="#ADB5BD" font-size="11" text-anchor="middle" transform="rotate(-90 14 ' + (PT + ph / 2) + ')">Annual cost</text>' +
+      '<line x1="' + PL + '" y1="' + (PT + ph) + '" x2="' + (W - PR) + '" y2="' + (PT + ph) + '" stroke="#bdb8c0" stroke-width="1.5"/>' +
+      '<text x="' + (PL + pw / 2).toFixed(1) + '" y="' + (H - 8) + '" fill="#bdb8c0" font-size="11" text-anchor="middle">Order quantity (units)</text>' +
+      '<text x="14" y="' + (PT + ph / 2) + '" fill="#bdb8c0" font-size="11" text-anchor="middle" transform="rotate(-90 14 ' + (PT + ph / 2) + ')">Annual cost</text>' +
       '</svg>';
   }
 

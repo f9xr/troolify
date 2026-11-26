@@ -126,7 +126,7 @@
         '<a class="badge-link" href="https://web-review.com" target="_blank" rel="noopener noreferrer">' +
             '<img src="https://web-review.com/badge.png" alt="Featured on Web Review" width="200" height="54" loading="lazy" decoding="async" />' +
         '</a>' +
-        '<a class="badge-link" href="https://devtool.io" target="_blank" rel="noopener noreferrer" style="display:inline-flex;height:54px;line-height:normal;background-color:#10b981;color:#fff;text-decoration:none;text-transform:uppercase;justify-content:center;align-items:center;padding-right:13px;padding-left:13px;border-radius:5px">Listed on DevTool.io</a>' +
+        '<a class="badge-link" href="https://devtool.io" target="_blank" rel="noopener noreferrer" style="display:inline-flex;height:54px;line-height:normal;background-color:#a8d63a;color:#fff;text-decoration:none;text-transform:uppercase;justify-content:center;align-items:center;padding-right:13px;padding-left:13px;border-radius:5px">Listed on DevTool.io</a>' +
         '<a class="badge-link" href="https://aitoolzaar.com/tool/troolify" target="_blank" rel="noopener noreferrer">' +
             '<img src="https://aitoolzaar.com/badge.svg" alt="Featured on AI Tool Zaar" width="220" height="64" loading="lazy" decoding="async" />' +
         '</a>' +
@@ -397,7 +397,7 @@
         }
         window.__TOOLS_PENDING = [cb];
         var s = document.createElement("script");
-        s.src = rootPrefix() + "assets/js/tools-data.min.js?v=effd3477";
+        s.src = rootPrefix() + "assets/js/tools-data.min.js?v=f09e047b";
         s.onload = s.onerror = function () {
             var list = window.__TOOLS_PENDING || [];
             window.__TOOLS_PENDING = null;
@@ -630,7 +630,7 @@
         ];
         var footerCatsHtml = "";
         for (var fci = 0; fci < footerCategories.length; fci++) {
-            footerCatsHtml += '<a href="' + prefix + 'tools/' + footerCategories[fci][0].toLowerCase() + '/" class="text-sm text-white/80 transition hover:text-[#3B82F6]">' + footerCategories[fci][1] + '</a>';
+            footerCatsHtml += '<a href="' + prefix + 'tools/' + footerCategories[fci][0].toLowerCase() + '/" class="text-sm text-white/80 transition hover:text-[#79628c]">' + footerCategories[fci][1] + '</a>';
         }
 
         var footerMain =
@@ -642,8 +642,8 @@
                 '<div class="relative px-6 py-8 sm:px-10 sm:py-9 lg:px-14">' +
 
                         /* Ambient brand glow - radial accent-blue blobs (DESIGN.md §5) */
-                        '<div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[720px] -translate-x-1/2 rounded-full bg-[#3B82F6]/15 blur-[120px]" aria-hidden="true"></div>' +
-                        '<div class="pointer-events-none absolute -bottom-32 -right-24 h-72 w-72 rounded-full bg-[#3B82F6]/10 blur-[100px]" aria-hidden="true"></div>' +
+                        '<div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[720px] -translate-x-1/2 rounded-full bg-[#79628c]/15 blur-[120px]" aria-hidden="true"></div>' +
+                        '<div class="pointer-events-none absolute -bottom-32 -right-24 h-72 w-72 rounded-full bg-[#79628c]/10 blur-[100px]" aria-hidden="true"></div>' +
 
                         /* Subtle grid overlay on the dark canvas (DESIGN.md §5) */
                         '<div class="pointer-events-none absolute inset-0" style="background-image:linear-gradient(rgba(248,249,250,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(248,249,250,0.04) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)" aria-hidden="true"></div>' +
@@ -657,75 +657,75 @@
                                     '<img src="' + prefix + 'assets/images/logo_nobg.webp" alt="Troolify" class="h-9 w-auto object-contain">' +
                                     '<span class="text-xl font-bold tracking-tight text-white">Troolify</span>' +
                                 '</a>' +
-                                '<p class="mt-4 max-w-md text-sm leading-[1.7] text-[#F8F9FA]/90 sm:text-[15px]">Troolify is a privacy-first workspace on the internet where your digital workflows run instantly, securely, and entirely inside your browser.</p>' +
+                                '<p class="mt-4 max-w-md text-sm leading-[1.7] text-[#ffffff]/90 sm:text-[15px]">Troolify is a privacy-first workspace on the internet where your digital workflows run instantly, securely, and entirely inside your browser.</p>' +
                                 '<div class="mt-5 flex flex-col gap-1.5 text-sm text-[#9CA3AF]">' +
-                                    '<span>Made by <a href="https://f9xr.org" target="_blank" rel="noopener noreferrer" class="font-medium text-white/80 transition hover:text-[#3B82F6]">F9XR Team</a></span>' +
-                                    '<a href="https://github.com/f9xr/troolify" target="_blank" rel="noopener noreferrer" class="font-medium text-white/80 transition hover:text-[#3B82F6]">This website is Open Source</a>' +
+                                    '<span>Made by <a href="https://f9xr.org" target="_blank" rel="noopener noreferrer" class="font-medium text-white/80 transition hover:text-[#79628c]">F9XR Team</a></span>' +
+                                    '<a href="https://github.com/f9xr/troolify" target="_blank" rel="noopener noreferrer" class="font-medium text-white/80 transition hover:text-[#79628c]">This website is Open Source</a>' +
                                 '</div>' +
                             '</div>' +
 
                             /* Middle column 1 - Company links */
                             '<nav aria-label="Company">' +
-                                '<h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-[#E9ECEF]">Company</h3>' +
+                                '<h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-[rgba(255,255,255,.82)]">Company</h3>' +
                                 '<ul class="mt-3.5 space-y-2">' +
-                                    '<li><a href="' + prefix + 'pages/about.html" class="text-white/80 transition hover:text-[#3B82F6]">About</a></li>' +
-                                    '<li><a href="' + prefix + 'pages/contact.html" class="text-white/80 transition hover:text-[#3B82F6]">Contact</a></li>' +
-                                    '<li><a href="' + prefix + 'pages/feedback.html" class="text-white/80 transition hover:text-[#3B82F6]">Feedback</a></li>' +
-                                    '<li><a href="' + prefix + 'pages/changelogs.html" class="text-white/80 transition hover:text-[#3B82F6]">Changelogs</a></li>' +
-                                    '<li><a href="' + prefix + 'tools/" class="text-white/80 transition hover:text-[#3B82F6]">Utilities</a></li>' +
-                                    '<li><a href="' + prefix + 'pages/sitemap.html" class="text-white/80 transition hover:text-[#3B82F6]">Sitemap</a></li>' +
-                                    '<li><a href="' + prefix + 'pages/accessibility-statement.html" class="text-white/80 transition hover:text-[#3B82F6]">Accessibility</a></li>' +
-                                    '<li><a href="' + prefix + 'press/editorial-policies.html" class="text-white/80 transition hover:text-[#3B82F6]">Editorial Policies</a></li>' +
-'<li><a href="' + prefix + 'pages/privacy-policy.html" class="text-white/80 transition hover:text-[#3B82F6]">Privacy Policy</a></li>' +
-                                    '<li><a href="' + prefix + 'pages/terms.html" class="text-white/80 transition hover:text-[#3B82F6]">Terms of Service</a></li>' +
+                                    '<li><a href="' + prefix + 'pages/about.html" class="text-white/80 transition hover:text-[#79628c]">About</a></li>' +
+                                    '<li><a href="' + prefix + 'pages/contact.html" class="text-white/80 transition hover:text-[#79628c]">Contact</a></li>' +
+                                    '<li><a href="' + prefix + 'pages/feedback.html" class="text-white/80 transition hover:text-[#79628c]">Feedback</a></li>' +
+                                    '<li><a href="' + prefix + 'pages/changelogs.html" class="text-white/80 transition hover:text-[#79628c]">Changelogs</a></li>' +
+                                    '<li><a href="' + prefix + 'tools/" class="text-white/80 transition hover:text-[#79628c]">Utilities</a></li>' +
+                                    '<li><a href="' + prefix + 'pages/sitemap.html" class="text-white/80 transition hover:text-[#79628c]">Sitemap</a></li>' +
+                                    '<li><a href="' + prefix + 'pages/accessibility-statement.html" class="text-white/80 transition hover:text-[#79628c]">Accessibility</a></li>' +
+                                    '<li><a href="' + prefix + 'press/editorial-policies.html" class="text-white/80 transition hover:text-[#79628c]">Editorial Policies</a></li>' +
+'<li><a href="' + prefix + 'pages/privacy-policy.html" class="text-white/80 transition hover:text-[#79628c]">Privacy Policy</a></li>' +
+                                    '<li><a href="' + prefix + 'pages/terms.html" class="text-white/80 transition hover:text-[#79628c]">Terms of Service</a></li>' +
                                 '</ul>' +
                             '</nav>' +
 
                             /* Middle column 2 - F9XR network links */
                             '<nav aria-label="F9XR Network">' +
-                                '<h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-[#E9ECEF]">F9XR Network</h3>' +
+                                '<h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-[rgba(255,255,255,.82)]">F9XR Network</h3>' +
                                 '<ul class="mt-3.5 space-y-2">' +
-                                    '<li><a href="https://f9xr.org/articles/" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#3B82F6]">Articles</a></li>' +
-                                    '<li><a href="https://f9xr.org/directories" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#3B82F6]">Directories</a></li>' +
-                                    '<li><a href="https://f9xr.org/seo-audit-report-skill" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#3B82F6]">SEO Auditor SKILL</a></li>' +
-                                    '<li><a href="https://f9xr.org/yoprompts" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#3B82F6]">YoPrompts</a></li>' +
-                                    '<li><a href="https://f9xr.org/boredpup" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#3B82F6]">BoredPuP</a></li>' +
-                                    '<li><a href="https://f9xr.org/dev9b" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#3B82F6]">Dev9b</a></li>' +
-                                    '<li><a href="https://f9xr.org/resumio" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#3B82F6]">Resumio</a></li>' +
+                                    '<li><a href="https://f9xr.org/articles/" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#79628c]">Articles</a></li>' +
+                                    '<li><a href="https://f9xr.org/directories" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#79628c]">Directories</a></li>' +
+                                    '<li><a href="https://f9xr.org/seo-audit-report-skill" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#79628c]">SEO Auditor SKILL</a></li>' +
+                                    '<li><a href="https://f9xr.org/yoprompts" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#79628c]">YoPrompts</a></li>' +
+                                    '<li><a href="https://f9xr.org/boredpup" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#79628c]">BoredPuP</a></li>' +
+                                    '<li><a href="https://f9xr.org/dev9b" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#79628c]">Dev9b</a></li>' +
+                                    '<li><a href="https://f9xr.org/resumio" target="_blank" rel="noopener noreferrer" class="text-white/80 transition hover:text-[#79628c]">Resumio</a></li>' +
                                 '</ul>' +
                             '</nav>' +
 
                             /* Middle column 3 - Follow us social icons */
                             '<nav aria-label="Follow us">' +
-                                '<h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-[#E9ECEF]">Follow us</h3>' +
+                                '<h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-[rgba(255,255,255,.82)]">Follow us</h3>' +
                                 '<div class="mt-4 flex flex-wrap gap-2.5">' +
-                                    '<a href="https://github.com/f9xr" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="grid h-10 w-10 place-items-center rounded-xl border border-[#343A40] bg-[#212529] text-[#9CA3AF] transition hover:border-[#3B82F6] hover:text-[#3B82F6]"><i class="fa-brands fa-github"></i></a>' +
-                                    '<a href="https://linkedin.com/company/f9xrteam" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="grid h-10 w-10 place-items-center rounded-xl border border-[#343A40] bg-[#212529] text-[#9CA3AF] transition hover:border-[#3B82F6] hover:text-[#3B82F6]"><i class="fa-brands fa-linkedin"></i></a>' +
-                                    '<a href="https://instagram.com/f9xrteam" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-xl border border-[#343A40] bg-[#212529] text-[#9CA3AF] transition hover:border-[#3B82F6] hover:text-[#3B82F6]"><i class="fa-brands fa-instagram"></i></a>' +
-                                    '<a href="https://youtube.com/@QuarterlyLIV" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="grid h-10 w-10 place-items-center rounded-xl border border-[#343A40] bg-[#212529] text-[#9CA3AF] transition hover:border-[#3B82F6] hover:text-[#3B82F6]"><i class="fa-brands fa-youtube"></i></a>' +
-                                    '<a href="https://www.threads.com/@f9xrteam" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="grid h-10 w-10 place-items-center rounded-xl border border-[#343A40] bg-[#212529] text-[#9CA3AF] transition hover:border-[#3B82F6] hover:text-[#3B82F6]"><i class="fa-brands fa-threads"></i></a>' +
+                                    '<a href="https://github.com/f9xr" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="grid h-10 w-10 place-items-center rounded-xl border border-[#150f23] bg-[#1f1633] text-[#9CA3AF] transition hover:border-[#79628c] hover:text-[#79628c]"><i class="fa-brands fa-github"></i></a>' +
+                                    '<a href="https://linkedin.com/company/f9xrteam" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="grid h-10 w-10 place-items-center rounded-xl border border-[#150f23] bg-[#1f1633] text-[#9CA3AF] transition hover:border-[#79628c] hover:text-[#79628c]"><i class="fa-brands fa-linkedin"></i></a>' +
+                                    '<a href="https://instagram.com/f9xrteam" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-xl border border-[#150f23] bg-[#1f1633] text-[#9CA3AF] transition hover:border-[#79628c] hover:text-[#79628c]"><i class="fa-brands fa-instagram"></i></a>' +
+                                    '<a href="https://youtube.com/@QuarterlyLIV" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="grid h-10 w-10 place-items-center rounded-xl border border-[#150f23] bg-[#1f1633] text-[#9CA3AF] transition hover:border-[#79628c] hover:text-[#79628c]"><i class="fa-brands fa-youtube"></i></a>' +
+                                    '<a href="https://www.threads.com/@f9xrteam" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="grid h-10 w-10 place-items-center rounded-xl border border-[#150f23] bg-[#1f1633] text-[#9CA3AF] transition hover:border-[#79628c] hover:text-[#79628c]"><i class="fa-brands fa-threads"></i></a>' +
                                 '</div>' +
                             '</nav>' +
 
                             /* Categories nav */
                             '<nav aria-label="Categories">' +
-                                '<h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-[#E9ECEF]">Categories</h3>' +
+                                '<h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-[rgba(255,255,255,.82)]">Categories</h3>' +
                                 '<div class="mt-3.5 grid max-w-[17rem] grid-cols-2 gap-x-4 gap-y-2">' + footerCatsHtml + '</div>' +
                             '</nav>' +
                         '</div>' +
 
                         /* --- Compact brand wordmark --- */
                         '<div class="relative mt-6 select-none lg:mt-8">' +
-                            '<div class="fw-wordmark text-center font-black tracking-tight text-[#3B82F6]">troolify</div>' +
+                            '<div class="fw-wordmark text-center font-black tracking-tight text-[#79628c]">troolify</div>' +
                         '</div>' +
 
                         /* --- Bottom baseline metadata --- */
-                        '<div class="relative mt-6 flex flex-col items-center justify-between gap-3 border-t border-[#343A40] pt-4 text-xs text-[#9CA3AF] md:flex-row">' +
+                        '<div class="relative mt-6 flex flex-col items-center justify-between gap-3 border-t border-[#150f23] pt-4 text-xs text-[#9CA3AF] md:flex-row">' +
                             '<p>&copy; 2026 Troolify. All rights reserved.</p>' +
                             '<div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">' +
-                                '<a href="' + prefix + 'pages/terms.html" class="transition hover:text-[#3B82F6]">Terms</a>' +
-                                '<a href="' + prefix + 'pages/privacy-policy.html" class="transition hover:text-[#3B82F6]">Privacy Policy</a>' +
-                                '<a href="' + prefix + 'pages/contact.html" class="transition hover:text-[#3B82F6]">Contact</a>' +
+                                '<a href="' + prefix + 'pages/terms.html" class="transition hover:text-[#79628c]">Terms</a>' +
+                                '<a href="' + prefix + 'pages/privacy-policy.html" class="transition hover:text-[#79628c]">Privacy Policy</a>' +
+                                '<a href="' + prefix + 'pages/contact.html" class="transition hover:text-[#79628c]">Contact</a>' +
                             '</div>' +
                         '</div>' +
                     '</div>' +
@@ -780,7 +780,7 @@
            -------------------------------------------------------------------- */
 
         var backToTopMarkup =
-            '<button type="button" id="backToTop" aria-label="Back to top" class="fixed bottom-5 right-5 z-[1500] hidden h-8 w-8 place-items-center rounded-full bg-[#3B82F6] text-white shadow-[0_3px_14px_rgba(59,130,246,0.35)] transition hover:bg-[#2563EB]">' +
+            '<button type="button" id="backToTop" aria-label="Back to top" class="fixed bottom-5 right-5 z-[1500] hidden h-8 w-8 place-items-center rounded-full bg-[#79628c] text-white shadow-[0_3px_14px_rgba(121,98,140,0.35)] transition hover:bg-[#422082]">' +
                 '<svg class="btt-ring" viewBox="0 0 44 44" aria-hidden="true">' +
                     '<circle class="btt-track" cx="22" cy="22" r="20"></circle>' +
                     '<circle class="btt-progress" cx="22" cy="22" r="20"></circle>' +
@@ -814,9 +814,9 @@
 
         var shellStyles =
             '<style>' +
-                '/* 2030 Futuristic Capsule Header */.nav-container{max-width:var(--container-max,1280px);margin:0 auto;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:center;position:relative}.nav-capsule{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:9999px;background:rgba(10,14,28,0.65);border:1px solid rgba(56,189,248,0.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 4px 20px -2px rgba(0,0,0,0.4),inset 0 0 12px rgba(56,189,248,0.08);transition:border-color .25s ease,box-shadow .25s ease}.nav-capsule:hover{border-color:rgba(56,189,248,0.55);box-shadow:0 4px 25px -2px rgba(56,189,248,0.18),inset 0 0 16px rgba(56,189,248,0.12)}.nav-capsule-item{padding:6px 16px;font-size:0.84rem;font-weight:500;color:rgba(255,255,255,0.78);text-decoration:none;border-radius:9999px;transition:all .22s ease;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.nav-capsule-item:hover{color:#FFFFFF}.nav-capsule-item.nav-capsule-active{background:#FFFFFF;color:#000000;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.35)}.nav-item-count{font-size:0.75rem;opacity:0.65;font-weight:500}.nav-center-brand{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .25s ease,filter .25s ease}.nav-center-brand:hover{transform:translateX(-50%) scale(1.08);filter:drop-shadow(0 0 12px rgba(255,255,255,0.7))}.nav-emblem-icon{width:32px;height:32px;display:block}.nav-right-actions{display:flex;align-items:center;gap:0.75rem}.nav-search-btn{width:40px;height:40px;border-radius:9999px;background:rgba(10,14,28,0.65);border:1px solid rgba(56,189,248,0.3);color:#E0F2FE;display:grid;place-items:center;cursor:pointer;font-size:0.9rem;transition:all .22s ease;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.nav-search-btn:hover{background:rgba(56,189,248,0.15);border-color:rgba(56,189,248,0.6);color:#FFFFFF;transform:scale(1.05);box-shadow:0 0 16px rgba(56,189,248,0.3)}.nav-menu-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:9999px;background:rgba(10,14,28,0.65);border:1px solid rgba(56,189,248,0.35);color:#FFFFFF;font-size:0.88rem;font-weight:500;cursor:pointer;transition:all .25s ease;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 4px 18px -2px rgba(0,0,0,0.35),inset 0 0 10px rgba(56,189,248,0.06)}.nav-menu-pill:hover{background:rgba(14,20,38,0.85);border-color:rgba(56,189,248,0.65);transform:translateY(-1px);box-shadow:0 6px 24px -2px rgba(56,189,248,0.25),inset 0 0 15px rgba(56,189,248,0.12)}.nav-menu-pill.is-active{background:rgba(56,189,248,0.2);border-color:#38BDF8;box-shadow:0 0 20px rgba(56,189,248,0.4)}.menu-grid-dots{display:grid;grid-template-columns:repeat(2,4px);gap:3px;align-items:center;justify-content:center}.m-dot{width:4px;height:4px;background:#38BDF8;border-radius:1px;box-shadow:0 0 6px #38BDF8;transition:transform .2s ease,background .2s ease}.nav-menu-pill:hover .m-dot,.nav-menu-pill.is-active .m-dot{background:#7DD3FC;box-shadow:0 0 8px #38BDF8,0 0 14px rgba(56,189,248,0.8);transform:scale(1.15)}.hero-agency-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:9999px;background:rgba(8,12,28,0.7);border:1.5px solid rgba(56,189,248,0.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#E0F2FE;font-size:0.84rem;font-weight:600;letter-spacing:0.04em;box-shadow:0 0 20px -2px rgba(56,189,248,0.25),inset 0 0 12px rgba(56,189,248,0.1);margin-bottom:1.5rem;transition:all .3s ease}.hero-agency-badge:hover{border-color:rgba(56,189,248,0.75);box-shadow:0 0 28px rgba(56,189,248,0.4),inset 0 0 18px rgba(56,189,248,0.2);transform:translateY(-2px)}.badge-sparkle{color:#38BDF8;font-size:0.95rem;text-shadow:0 0 8px #38BDF8}.hero-tech-meta{position:absolute;top:2rem;right:2.5rem;z-index:5;text-align:right;font-family:var(--font-primary,monospace);font-size:0.72rem;line-height:1.45;color:rgba(224,242,254,0.65);letter-spacing:0.04em;pointer-events:none}.hero-tech-meta .meta-line-1{display:block;font-weight:600;color:#38BDF8;text-shadow:0 0 10px rgba(56,189,248,0.5)}.hero-tech-meta .meta-line-2{color:rgba(255,255,255,0.6)}.cta-panel{position:relative;overflow:hidden;border-radius:30px;padding:clamp(2.25rem,5vw,3.75rem) clamp(1.5rem,4.5vw,3.5rem);background:#050712;text-align:center;border:1px solid rgba(56,189,248,0.35);box-shadow:0 20px 60px -15px rgba(0,0,0,0.8),0 0 35px -5px rgba(56,189,248,0.2)}.cta-bg-image{position:absolute;inset:0;width:100%;height:100%;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0.45;mix-blend-mode:screen;pointer-events:none;filter:saturate(1.25) contrast(1.1)}.cta-overlay-gradient{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(56,189,248,0.15) 0%,rgba(5,7,18,0.85) 85%),linear-gradient(140deg,rgba(56,189,248,0.35) 0%,rgba(37,99,235,0.4) 45%,rgba(15,23,42,0.95) 100%);pointer-events:none}.tx-footer{position:relative;z-index:1;background:#05050A;padding:0;border-top:1px solid rgba(56,189,248,0.18);overflow:hidden}.footer-cosmic-bg{position:absolute;inset:0;width:100%;height:100%;background-size:cover;background-position:center bottom;background-repeat:no-repeat;opacity:0.28;mix-blend-mode:screen;pointer-events:none;filter:saturate(1.3) brightness(0.95);transition:opacity .5s ease}.footer-cosmic-overlay{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% 100%,rgba(124,58,237,0.28) 0%,transparent 70%),linear-gradient(to top,rgba(5,5,10,0.7) 0%,rgba(5,5,10,0.96) 60%,#05050A 100%)}@media(max-width:900px){.nav-capsule-item:nth-child(n+4){display:none}.hero-tech-meta{display:none}}@media(max-width:680px){.nav-capsule{gap:2px;padding:3px}.nav-capsule-item{padding:5px 10px;font-size:0.78rem}.nav-capsule-item .nav-item-count{display:none}.nav-emblem-icon{width:26px;height:26px}.nav-menu-pill{padding:7px 14px;font-size:0.82rem}}.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;display:inline-block;padding:.85rem 1.4rem;background:#3B82F6;color:#fff;font-size:.9rem;font-weight:700;border-radius:0 0 10px 0;text-decoration:none}' +
-                '.skip-link:focus{left:0;outline:3px solid #BFDBFE;outline-offset:-3px}' +
-                '.cta-panel{position:relative;overflow:hidden;border-radius:30px;padding:clamp(2.25rem,5vw,3.75rem) clamp(1.5rem,4.5vw,3.5rem);background:linear-gradient(140deg,#38BDF8 0%,#2563EB 42%,#1D4ED8 72%,#172554 100%);text-align:center}' +
+                '/* 2030 Futuristic Capsule Header */.nav-container{max-width:var(--container-max,1280px);margin:0 auto;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:center;position:relative}.nav-capsule{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:9999px;background:rgba(21,15,35,0.65);border:1px solid rgba(169,158,224,0.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 4px 20px -2px rgba(0,0,0,0.4),inset 0 0 12px rgba(169,158,224,0.08);transition:border-color .25s ease,box-shadow .25s ease}.nav-capsule:hover{border-color:rgba(169,158,224,0.55);box-shadow:0 4px 25px -2px rgba(169,158,224,0.18),inset 0 0 16px rgba(169,158,224,0.12)}.nav-capsule-item{padding:6px 16px;font-size:0.84rem;font-weight:500;color:rgba(255,255,255,0.78);text-decoration:none;border-radius:9999px;transition:all .22s ease;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.nav-capsule-item:hover{color:#FFFFFF}.nav-capsule-item.nav-capsule-active{background:#FFFFFF;color:#000000;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.35)}.nav-item-count{font-size:0.75rem;opacity:0.65;font-weight:500}.nav-center-brand{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .25s ease,filter .25s ease}.nav-center-brand:hover{transform:translateX(-50%) scale(1.08);filter:drop-shadow(0 0 12px rgba(255,255,255,0.7))}.nav-emblem-icon{width:32px;height:32px;display:block}.nav-right-actions{display:flex;align-items:center;gap:0.75rem}.nav-search-btn{width:40px;height:40px;border-radius:9999px;background:rgba(21,15,35,0.65);border:1px solid rgba(169,158,224,0.3);color:#ffffff;display:grid;place-items:center;cursor:pointer;font-size:0.9rem;transition:all .22s ease;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.nav-search-btn:hover{background:rgba(169,158,224,0.15);border-color:rgba(169,158,224,0.6);color:#FFFFFF;transform:scale(1.05);box-shadow:0 0 16px rgba(169,158,224,0.3)}.nav-menu-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:9999px;background:rgba(21,15,35,0.65);border:1px solid rgba(169,158,224,0.35);color:#FFFFFF;font-size:0.88rem;font-weight:500;cursor:pointer;transition:all .25s ease;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 4px 18px -2px rgba(0,0,0,0.35),inset 0 0 10px rgba(169,158,224,0.06)}.nav-menu-pill:hover{background:rgba(31,22,51,0.85);border-color:rgba(169,158,224,0.65);transform:translateY(-1px);box-shadow:0 6px 24px -2px rgba(169,158,224,0.25),inset 0 0 15px rgba(169,158,224,0.12)}.nav-menu-pill.is-active{background:rgba(169,158,224,0.2);border-color:#a99ee0;box-shadow:0 0 20px rgba(169,158,224,0.4)}.menu-grid-dots{display:grid;grid-template-columns:repeat(2,4px);gap:3px;align-items:center;justify-content:center}.m-dot{width:4px;height:4px;background:#a99ee0;border-radius:1px;box-shadow:0 0 6px #a99ee0;transition:transform .2s ease,background .2s ease}.nav-menu-pill:hover .m-dot,.nav-menu-pill.is-active .m-dot{background:#c2ef4e;box-shadow:0 0 8px #a99ee0,0 0 14px rgba(169,158,224,0.8);transform:scale(1.15)}.hero-agency-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:9999px;background:rgba(21,15,35,0.7);border:1.5px solid rgba(169,158,224,0.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#ffffff;font-size:0.84rem;font-weight:600;letter-spacing:0.04em;box-shadow:0 0 20px -2px rgba(169,158,224,0.25),inset 0 0 12px rgba(169,158,224,0.1);margin-bottom:1.5rem;transition:all .3s ease}.hero-agency-badge:hover{border-color:rgba(169,158,224,0.75);box-shadow:0 0 28px rgba(169,158,224,0.4),inset 0 0 18px rgba(169,158,224,0.2);transform:translateY(-2px)}.badge-sparkle{color:#a99ee0;font-size:0.95rem;text-shadow:0 0 8px #a99ee0}.hero-tech-meta{position:absolute;top:2rem;right:2.5rem;z-index:5;text-align:right;font-family:var(--font-primary,monospace);font-size:0.72rem;line-height:1.45;color:rgba(224,242,254,0.65);letter-spacing:0.04em;pointer-events:none}.hero-tech-meta .meta-line-1{display:block;font-weight:600;color:#a99ee0;text-shadow:0 0 10px rgba(169,158,224,0.5)}.hero-tech-meta .meta-line-2{color:rgba(255,255,255,0.6)}.cta-panel{position:relative;overflow:hidden;border-radius:30px;padding:clamp(2.25rem,5vw,3.75rem) clamp(1.5rem,4.5vw,3.5rem);background:#150f23;text-align:center;border:1px solid rgba(169,158,224,0.35);box-shadow:0 20px 60px -15px rgba(0,0,0,0.8),0 0 35px -5px rgba(169,158,224,0.2)}.cta-bg-image{position:absolute;inset:0;width:100%;height:100%;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0.45;mix-blend-mode:screen;pointer-events:none;filter:saturate(1.25) contrast(1.1)}.cta-overlay-gradient{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(169,158,224,0.15) 0%,rgba(5,7,18,0.85) 85%),linear-gradient(140deg,rgba(169,158,224,0.35) 0%,rgba(66,32,130,0.4) 45%,rgba(31,22,51,0.95) 100%);pointer-events:none}.tx-footer{position:relative;z-index:1;background:#150f23;padding:0;border-top:1px solid rgba(169,158,224,0.18);overflow:hidden}.footer-cosmic-bg{position:absolute;inset:0;width:100%;height:100%;background-size:cover;background-position:center bottom;background-repeat:no-repeat;opacity:0.28;mix-blend-mode:screen;pointer-events:none;filter:saturate(1.3) brightness(0.95);transition:opacity .5s ease}.footer-cosmic-overlay{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% 100%,rgba(102,81,193,0.28) 0%,transparent 70%),linear-gradient(to top,rgba(5,5,10,0.7) 0%,rgba(5,5,10,0.96) 60%,#150f23 100%)}@media(max-width:900px){.nav-capsule-item:nth-child(n+4){display:none}.hero-tech-meta{display:none}}@media(max-width:680px){.nav-capsule{gap:2px;padding:3px}.nav-capsule-item{padding:5px 10px;font-size:0.78rem}.nav-capsule-item .nav-item-count{display:none}.nav-emblem-icon{width:26px;height:26px}.nav-menu-pill{padding:7px 14px;font-size:0.82rem}}.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;display:inline-block;padding:.85rem 1.4rem;background:#79628c;color:#fff;font-size:.9rem;font-weight:700;border-radius:0 0 10px 0;text-decoration:none}' +
+                '.skip-link:focus{left:0;outline:3px solid #e3ddff;outline-offset:-3px}' +
+                '.cta-panel{position:relative;overflow:hidden;border-radius:30px;padding:clamp(2.25rem,5vw,3.75rem) clamp(1.5rem,4.5vw,3.5rem);background:linear-gradient(140deg,#a99ee0 0%,#422082 42%,#1D4ED8 72%,#172554 100%);text-align:center}' +
                 '.cta-blob{position:absolute;border-radius:50%;pointer-events:none}' +
                 '.cta-blob-1{width:clamp(200px,30vw,340px);height:clamp(200px,30vw,340px);top:-30%;left:-12%;background:linear-gradient(135deg,rgba(224,242,254,.85),rgba(125,211,252,.2));backdrop-filter:blur(8px);filter:blur(2px)}' +
                 '.cta-blob-2{width:clamp(220px,32vw,380px);height:clamp(220px,32vw,380px);bottom:-35%;right:-14%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.75),rgba(147,197,253,.12));backdrop-filter:blur(10px);filter:blur(3px)}' +
@@ -825,9 +825,9 @@
                 '.cta-inner{position:relative;z-index:2;margin:0 auto;max-width:840px;display:flex;flex-direction:column;align-items:center}' +
                 '.cta-h2{margin:0;font-size:clamp(1.6rem,4vw,3.1rem);line-height:1.14;font-weight:800;letter-spacing:-.02em;color:#fff;text-wrap:balance}' +
                 '.cta-h2 .fa-circle-nodes{display:inline-block;margin:0 .12em;font-size:1.06em;color:#fff;vertical-align:-.06em;text-shadow:0 0 26px rgba(255,255,255,.65)}' +
-                '.cta-sub{margin:.95rem auto 0;max-width:560px;font-size:clamp(.95rem,1.9vw,1.12rem);line-height:1.7;color:#BFDBFE}' +
-                '.cta-pill{margin-top:1.6rem;display:inline-flex;align-items:center;justify-content:center;padding:.95rem 2.3rem;border-radius:999px;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(8px);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;box-shadow:0 18px 40px -16px rgba(2,6,23,.55);transition:transform .25s ease,background .25s ease,box-shadow .25s ease}' +
-                '.cta-pill:hover{background:rgba(15,23,42,.78);transform:scale(1.045);box-shadow:0 24px 55px -16px rgba(2,6,23,.65)}' +
+                '.cta-sub{margin:.95rem auto 0;max-width:560px;font-size:clamp(.95rem,1.9vw,1.12rem);line-height:1.7;color:#e3ddff}' +
+                '.cta-pill{margin-top:1.6rem;display:inline-flex;align-items:center;justify-content:center;padding:.95rem 2.3rem;border-radius:999px;background:rgba(31,22,51,.55);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(8px);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;box-shadow:0 18px 40px -16px rgba(21,15,35,.55);transition:transform .25s ease,background .25s ease,box-shadow .25s ease}' +
+                '.cta-pill:hover{background:rgba(31,22,51,.78);transform:scale(1.045);box-shadow:0 24px 55px -16px rgba(21,15,35,.65)}' +
                 '.cta-pill:focus-visible{outline:2px solid #fff;outline-offset:3px}' +
                 '.cta-foot{margin:1.2rem 0 0;display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;color:#BAE6FD}' +
                 '.cta-foot i{width:16px;height:16px;flex-shrink:0;display:inline-grid;place-items:center;border:1px solid rgba(255,255,255,.65);border-radius:999px;font-size:8px;color:#fff}' +
@@ -836,7 +836,7 @@
                 '.cta-3d{position:relative;z-index:0;max-width:1280px;width:calc(100% - 2rem);margin:2.5rem auto 0;border-radius:30px;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease;box-shadow:0 26px 55px -10px rgba(0,0,0,.6),0 14px 28px -12px rgba(0,0,0,.55)}' +
                 '.tx-cta:hover .cta-3d{transform:rotateX(3deg) translateY(-5px) scale(1.005);box-shadow:0 40px 80px -16px rgba(0,0,0,.65),0 20px 40px -16px rgba(0,0,0,.6)}' +
 
-                '.tx-footer{position:relative;z-index:1;background:var(--bg-dark,#0A0A0A);padding:0;border-top:1px solid rgba(255,255,255,.06);overflow-x:hidden;opacity:1;transform:none}' +
+                '.tx-footer{position:relative;z-index:1;background:var(--bg-dark,#150f23);padding:0;border-top:1px solid rgba(255,255,255,.06);overflow-x:hidden;opacity:1;transform:none}' +
                 '.tx-footer::-webkit-scrollbar{width:0;height:0;display:none}' +
                 '.tx-footer.footer-revealed{opacity:1;transform:none}' +
                 /* Footer-reveal shell: the outer .page-reveal layer carries NO background so its bottom
@@ -849,22 +849,22 @@
                 '.fw-wordmark{font-size:clamp(3.75rem,13vw,10.5rem);line-height:1;letter-spacing:-.04em;white-space:nowrap}' +
                 '.tx-footer a{text-decoration:none}' +
                 '.tx-footer a:not(.grid){position:relative}' +
-                '.tx-footer a:not(.grid)::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:linear-gradient(90deg,#60A5FA,#3B82F6);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.16,1,.3,1)}' +
+                '.tx-footer a:not(.grid)::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:linear-gradient(90deg,#a99ee0,#79628c);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.16,1,.3,1)}' +
                 '.tx-footer a:not(.grid):hover::after,.tx-footer a:not(.grid):focus-visible::after{transform:scaleX(1)}' +
 
                 '.btt-ring{position:absolute;inset:0;width:100%;height:100%}' +
                 '.btt-ring .btt-track,.btt-ring .btt-progress{fill:none;stroke-width:3}' +
                 '.btt-ring .btt-track{stroke:rgba(255,255,255,.18)}' +
-                '.btt-ring .btt-progress{stroke:#BFDBFE;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .15s linear}' +
+                '.btt-ring .btt-progress{stroke:#e3ddff;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .15s linear}' +
                 '.btt-icon{position:relative;z-index:1;font-size:.72rem}' +
-                '#backToTop{position:fixed;bottom:1.25rem;right:1.25rem;z-index:1500;width:2rem;height:2rem;display:grid;place-items:center;border-radius:9999px;background:#3B82F6;color:#fff;box-shadow:0 3px 14px rgba(59,130,246,.35);cursor:pointer;border:none;padding:0;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}' +
-                '#backToTop:hover{background:#2563EB;transform:translateY(-1px);box-shadow:0 6px 20px rgba(59,130,246,.45)}' +
-                '#backToTop:focus-visible{outline:2px solid #60A5FA;outline-offset:2px}' +
+                '#backToTop{position:fixed;bottom:1.25rem;right:1.25rem;z-index:1500;width:2rem;height:2rem;display:grid;place-items:center;border-radius:9999px;background:#79628c;color:#fff;box-shadow:0 3px 14px rgba(121,98,140,.35);cursor:pointer;border:none;padding:0;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}' +
+                '#backToTop:hover{background:#422082;transform:translateY(-1px);box-shadow:0 6px 20px rgba(121,98,140,.45)}' +
+                '#backToTop:focus-visible{outline:2px solid #a99ee0;outline-offset:2px}' +
                 '#backToTop.hidden,body #backToTop.hidden{display:none}' +
 
                 '@media(max-width:640px){.cta-panel{padding:clamp(2rem,12vw,3rem) 1.25rem}.cta-blob-1{left:-35%;top:-18%}.cta-blob-2{right:-35%;bottom:-25%}.cta-h2{font-size:clamp(1.5rem,7vw,2.1rem)}}' +
 
-                '.tx-featured{max-width:1280px;width:calc(100% - 2rem);margin:3rem auto 0;padding:1.5rem 2rem 1.65rem;border:1px solid rgba(255,255,255,.07);border-radius:22px;background:linear-gradient(180deg,rgba(52,58,64,.28),rgba(33,37,41,.12));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}' +
+                '.tx-featured{max-width:1280px;width:calc(100% - 2rem);margin:3rem auto 0;padding:1.5rem 2rem 1.65rem;border:1px solid rgba(255,255,255,.07);border-radius:22px;background:linear-gradient(180deg,rgba(21,15,35,.28),rgba(31,22,51,.12));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}' +
                 '.tx-featured-inner{display:flex;flex-direction:column;align-items:center;gap:1.1rem}' +
                 '.tx-featured-label{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#6C757D}' +
                 '.featured-marquee{overflow:hidden;white-space:nowrap;width:100%}' +
@@ -873,10 +873,11 @@
                 '.featured-marquee-track .badge-link{display:inline-flex;align-items:center;flex-shrink:0;padding-right:2.25rem;line-height:0}' +
                 '.featured-marquee-track .badge-link img{display:block;max-height:44px;width:auto;height:auto;object-fit:contain;filter:grayscale(20%) brightness(.98);opacity:.92;transition:opacity .2s ease,filter .2s ease}' +
                 '.featured-marquee-track .badge-link:hover img{opacity:1;filter:grayscale(0) brightness(1.05)}' +
-                '.featured-marquee-track .badge-link:focus-visible{outline:2px solid #3B82F6;outline-offset:3px;border-radius:6px}' +
+                '.featured-marquee-track .badge-link:focus-visible{outline:2px solid #79628c;outline-offset:3px;border-radius:6px}' +
                 '@keyframes featured-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}' +
                 '@media(max-width:640px){.tx-featured{margin-top:2rem;padding:1.25rem 1rem 1.4rem}.featured-marquee-track .badge-link{padding-right:1.5rem}}' +
                 '@media(prefers-reduced-motion:reduce){.featured-marquee-track{animation:none}.tx-footer{opacity:1!important;transform:none!important;transition:none}}' +
+                '@media(max-width:768px){.nav-capsule,.nav-search-btn,.nav-menu-pill,.hero-agency-badge,.tx-featured,.cta-pill,.search-modal-panel,.search-modal-backdrop,.search-dropdown{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.nav-search-btn,.nav-menu-pill{min-height:44px}.featured-marquee-track{animation:none!important}.featured-marquee{overflow-x:auto;-webkit-overflow-scrolling:touch}}' +
             '</style>';
 
         /* --------------------------------------------------------------------
@@ -956,7 +957,7 @@
                 var bodyBg = window.getComputedStyle(body).backgroundColor;
                 revealInner.style.backgroundColor = bodyBg && bodyBg !== "rgba(0, 0, 0, 0)"
                     ? bodyBg
-                    : "var(--bg-dark,#0A0A0A)";
+                    : "var(--bg-dark,#150f23)";
                 var fh = txFooter.offsetHeight || 0;
                 /* Footer is now rendered in normal document flow (always visible).
                    No reserved padding strip is needed, so the page ends exactly
@@ -1181,7 +1182,7 @@
             }
             window.__TOOLS_PENDING = [cb];
             var s = document.createElement("script");
-            s.src = prefix + "assets/js/tools-data.min.js?v=effd3477";
+            s.src = prefix + "assets/js/tools-data.min.js?v=f09e047b";
             s.onload = s.onerror = function () {
                 var list = window.__TOOLS_PENDING || [];
                 window.__TOOLS_PENDING = null;

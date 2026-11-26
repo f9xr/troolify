@@ -31,7 +31,7 @@ function go(prefix, label) {
 }
 const IMG_IO =
   '<div class="io-grid two"style="margin-bottom:14px">' +
-  '<div class="io-field"><label for="FILEIN">Choose image</label><input id="FILEIN"type="file"accept="image/*"style="background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
+  '<div class="io-field"><label for="FILEIN">Choose image</label><input id="FILEIN"type="file"accept="image/*"style="background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
   '<div class="io-field"><label>Preview</label><canvas id="PREVIEW"style="max-width:100%;border:1px solid var(--border);border-radius:10px;background:#0e1116"></canvas></div>' +
   '</div>';
 const IMG_JS = `
@@ -132,7 +132,7 @@ add({
   panel: panel.wrap('bdr', 'fa-solid fa-square', 'Image border', IMG_IO +
     '<div class="row3"style="margin-bottom:14px">' +
     num('bdrW', 'Border width (px)', '20') +
-    '<div class="field"><label for="bdrColor">Border colour</label><input id="bdrColor"type="color"value="#3b82f6"style="height:42px"></div>' +
+    '<div class="field"><label for="bdrColor">Border colour</label><input id="bdrColor"type="color"value="#79628c"style="height:42px"></div>' +
     sel('bdrStyle', 'Position', [['outer', 'Around image'], ['inner', 'Inside image']]) +
     '</div>' + go('bdr')),
   js: IMG_JS + `
@@ -447,7 +447,7 @@ add({
   featureList: ['Base64 embed', 'Copy-ready markup', 'Adjustable sizing', '100% client-side'],
   panel: panel.wrap('i2h', 'fa-solid fa-code', 'Image to HTML',
     '<div class="io-grid two"style="margin-bottom:14px">' +
-    '<div class="io-field"><label for="FILEIN">Choose image</label><input id="FILEIN"type="file"accept="image/*"style="background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
+    '<div class="io-field"><label for="FILEIN">Choose image</label><input id="FILEIN"type="file"accept="image/*"style="background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
     '<div class="io-field"><label for="i2hOut">HTML output</label><textarea id="i2hOut"readonly style="min-height:220px"></textarea></div></div>' +
     '<div class="actions"><button class="btn btn-primary"type="button"id="i2hGo"><i class="fa-solid fa-code"></i>Generate HTML</button> ' +
     '<button class="rt-btn"type="button"id="i2hCopy"><i class="fa-solid fa-copy"></i>Copy</button></div>'),
@@ -487,7 +487,7 @@ add({
   featureList: ['PNG at 16/32/48/64', 'Text or image', 'Instant preview', '100% client-side'],
   panel: panel.wrap('fav', 'fa-solid fa-star', 'Favicon generator',
     '<div class="io-grid two"style="margin-bottom:14px">' +
-    '<div class="io-field"><label for="FILEIN">Choose image</label><input id="FILEIN"type="file"accept="image/*"style="background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
+    '<div class="io-field"><label for="FILEIN">Choose image</label><input id="FILEIN"type="file"accept="image/*"style="background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
     '<div class="io-field"><label>Preview (32px)</label><canvas id="PREVIEW"width="32"height="32"style="border:1px solid var(--border);border-radius:8px;background:#0e1116;image-rendering:pixelated"></canvas></div></div>' +
     go('fav', 'Generate favicons') + '<div id="favOut"class="result-grid"style="margin-top:14px"></div>'),
   js: `
@@ -571,9 +571,9 @@ add({
   featureList: ['Top and bottom text', 'Classic Impact font', 'PNG download', '100% client-side'],
   panel: panel.wrap('mem', 'fa-solid fa-face-laugh-squint', 'Meme generator',
     '<div class="io-grid two"style="margin-bottom:14px">' +
-    '<div class="io-field"><label for="FILEIN">Choose image</label><input id="FILEIN"type="file"accept="image/*"style="background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px">' +
-    '<label style="margin-top:10px">Top text</label><input id="memTop"type="text"value="TOP TEXT"style="background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px">' +
-    '<label style="margin-top:10px">Bottom text</label><input id="memBot"type="text"value="BOTTOM TEXT"style="background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
+    '<div class="io-field"><label for="FILEIN">Choose image</label><input id="FILEIN"type="file"accept="image/*"style="background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px">' +
+    '<label style="margin-top:10px">Top text</label><input id="memTop"type="text"value="TOP TEXT"style="background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px">' +
+    '<label style="margin-top:10px">Bottom text</label><input id="memBot"type="text"value="BOTTOM TEXT"style="background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
     '<div class="io-field"><label>Preview</label><canvas id="PREVIEW"style="max-width:100%;border:1px solid var(--border);border-radius:10px;background:#0e1116"></canvas></div></div>' +
     '<div class="actions"><button class="btn btn-primary"type="button"id="memGo"><i class="fa-solid fa-wand-magic-sparkles"></i>Render meme</button> ' +
     '<button class="rt-btn"type="button"id="memDl"><i class="fa-solid fa-download"></i>Download PNG</button></div>'),
@@ -619,7 +619,7 @@ add({
   featureList: ['Multi-image grid', 'Even layout', 'PNG download', '100% client-side'],
   panel: panel.wrap('col', 'fa-solid fa-images', 'Collage maker',
     '<div class="io-grid two"style="margin-bottom:14px">' +
-    '<div class="io-field"><label for="colFiles">Choose images (2-9)</label><input id="colFiles"type="file"accept="image/*"multiple style="background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
+    '<div class="io-field"><label for="colFiles">Choose images (2-9)</label><input id="colFiles"type="file"accept="image/*"multiple style="background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
     '<div class="io-field"><label>Preview</label><canvas id="PREVIEW"style="max-width:100%;border:1px solid var(--border);border-radius:10px;background:#0e1116"></canvas></div></div>' +
     '<div class="row3"style="margin-bottom:14px">' + num('colCols', 'Columns', '3') + num('colGap', 'Gap (px)', '8') + num('colCell', 'Cell size (px)', '300') + '</div>' +
     go('col', 'Build collage')),
@@ -668,7 +668,7 @@ add({
   featureList: ['Multiple images', 'Prev/next controls', 'Auto height', '100% client-side'],
   panel: panel.wrap('car', 'fa-solid fa-clapperboard', 'Carousel maker',
     '<div class="io-grid two"style="margin-bottom:14px">' +
-    '<div class="io-field"><label for="carFiles">Choose images</label><input id="carFiles"type="file"accept="image/*"multiple style="background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
+    '<div class="io-field"><label for="carFiles">Choose images</label><input id="carFiles"type="file"accept="image/*"multiple style="background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px"></div>' +
     '<div class="io-field"><label>Carousel</label><img id="carView"alt="carousel preview"style="max-width:100%;border:1px solid var(--border);border-radius:10px;background:#0e1116;min-height:120px"></div></div>' +
     '<div class="actions"><button class="btn btn-primary"type="button"id="carPrev"><i class="fa-solid fa-chevron-left"></i>Previous</button> ' +
     '<button class="btn btn-primary"type="button"id="carNext"><i class="fa-solid fa-chevron-right"></i>Next</button>' +
@@ -777,7 +777,7 @@ add({
     '<div class="actions"><button class="btn btn-primary"type="button"id="chtGo"><i class="fa-solid fa-chart-column"></i>Render chart</button> ' +
     '<button class="rt-btn"type="button"id="chtDl"><i class="fa-solid fa-download"></i>Download PNG</button></div>'),
   js: `
-    var COLORS=["#3b82f6","#60a5fa","#93c5fd","#22c55e","#eab308","#ef4444","#a855f7","#14b8a6","#f97316","#ec4899"];
+    var COLORS=["#79628c","#a99ee0","#c8bff0","#22c55e","#eab308","#ef4444","#a855f7","#14b8a6","#f97316","#ec4899"];
     function parse(){return document.getElementById("chtIn").value.split(/\\n+/).filter(function(x){return x.trim()}).map(function(l){var p=l.split(/[,\\s]+/);return {label:p[0]||"",value:+p[p.length-1]||0};});}
     function draw(){var data=parse();if(!data.length)return;var type=document.getElementById("chtType").value;
       var c=document.getElementById("chtCv");c.width=640;c.height=400;var x=c.getContext("2d");x.clearRect(0,0,640,400);
@@ -788,8 +788,8 @@ add({
       else{var pad=50,base=360,h=base-pad,w=600;
         x.strokeStyle="#334155";x.beginPath();x.moveTo(pad,pad);x.lineTo(pad,base);x.lineTo(pad+w,base);x.stroke();
         if(type==="bar"){var bw=w/data.length*0.6;data.forEach(function(d,i){var bx=pad+i*(w/data.length)+(w/data.length-bw)/2;var bh=(d.value/max)*h;x.fillStyle=COLORS[i%COLORS.length];x.fillRect(bx,base-bh,bw,bh);x.fillStyle="#cbd5e1";x.font="12px sans-serif";x.textAlign="center";x.fillText(d.label,bx+bw/2,base+16);x.textAlign="left";});}
-        else{x.strokeStyle="#60a5fa";x.lineWidth=2;x.beginPath();data.forEach(function(d,i){var px=pad+i*(w/(data.length-1||1));var py=base-(d.value/max)*h;if(i===0)x.moveTo(px,py);else x.lineTo(px,py);});x.stroke();
-          data.forEach(function(d,i){var px=pad+i*(w/(data.length-1||1));var py=base-(d.value/max)*h;x.fillStyle="#60a5fa";x.beginPath();x.arc(px,py,4,0,7);x.fill();x.fillStyle="#cbd5e1";x.font="12px sans-serif";x.fillText(d.label,px-8,base+16);});}}
+        else{x.strokeStyle="#a99ee0";x.lineWidth=2;x.beginPath();data.forEach(function(d,i){var px=pad+i*(w/(data.length-1||1));var py=base-(d.value/max)*h;if(i===0)x.moveTo(px,py);else x.lineTo(px,py);});x.stroke();
+          data.forEach(function(d,i){var px=pad+i*(w/(data.length-1||1));var py=base-(d.value/max)*h;x.fillStyle="#a99ee0";x.beginPath();x.arc(px,py,4,0,7);x.fill();x.fillStyle="#cbd5e1";x.font="12px sans-serif";x.fillText(d.label,px-8,base+16);});}}
       document.getElementById("chtProc").textContent="Chart rendered in this tab - 0 bytes uploaded.";}
     document.getElementById("chtIn").addEventListener("input",draw);
     document.getElementById("chtType").addEventListener("change",draw);

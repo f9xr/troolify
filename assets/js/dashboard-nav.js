@@ -40,7 +40,7 @@
         window.__DASH_TOOLS_PENDING = [cb];
         var prefix = rootPrefix();
         var s = document.createElement("script");
-        s.src = prefix + "assets/js/tools-data.min.js?v=effd3477";
+        s.src = prefix + "assets/js/tools-data.min.js?v=f09e047b";
         s.onload = s.onerror = function () {
             var list = window.__DASH_TOOLS_PENDING || [];
             window.__DASH_TOOLS_PENDING = null;
@@ -126,7 +126,7 @@
                     var empty = document.createElement("li");
                     empty.className = "dash-cat-empty";
                     empty.textContent = "No categories match";
-                    empty.style.cssText = "padding:12px;font-size:12px;color:#ADB5BD;text-align:center";
+                    empty.style.cssText = "padding:12px;font-size:12px;color:#bdb8c0;text-align:center";
                     container.appendChild(empty);
                 }
             }

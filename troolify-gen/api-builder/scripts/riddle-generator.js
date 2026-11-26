@@ -18,7 +18,7 @@ runBtn.addEventListener("click",function(){
 window.ap.go=function(){runBtn.click();};
 window.ap.reveal=function(btn){
   var c=$("ansCard");if(!c)return;
-  c.innerHTML='<div class="quote-body" style="font-size:.92rem;color:#6EE7B7"><i class="fa-solid fa-check"></i>'+esc(aTxt)+"</div>";
+  c.innerHTML='<div class="quote-body" style="font-size:.92rem;color:#c2ef4e"><i class="fa-solid fa-check"></i>'+esc(aTxt)+"</div>";
 };
 window.ap.copy=function(btn){
   var s=qTxt+(aTxt?"\nAnswer: "+aTxt:"");

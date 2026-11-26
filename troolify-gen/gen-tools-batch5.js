@@ -428,7 +428,7 @@ function yamlDump(o, ind){
 
 function outArea(id, label, hint) {
   return '<div class="result-card"><div class="result-grid"><div class="result-tile"style="grid-column:1/-1"><span class="rt-label">' + label + '</span>' +
-    '<textarea id="' + id + '"readonly spellcheck="false"style="min-height:220px;width:100%;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;margin-top:6px"aria-label="' + (hint || label) + '"placeholder="Output appears here"></textarea></div></div></div>';
+    '<textarea id="' + id + '"readonly spellcheck="false"style="min-height:220px;width:100%;box-sizing:border-box;background:#150f23;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;margin-top:6px"aria-label="' + (hint || label) + '"placeholder="Output appears here"></textarea></div></div></div>';
 }
 
 /* ========================================================================

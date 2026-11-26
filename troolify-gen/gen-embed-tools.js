@@ -595,6 +595,8 @@ const platforms = [
 
 function articleFor(p) {
   const label = p.sourceName || p.name.replace(' Embed Code Generator', '');
+  const articleA = /^[aeiou]/i.test(label) ? 'an' : 'a';
+  const embedA = /^[aeiou]/i.test(p.embedType) ? 'an' : 'a';
   const faq = [
     [`Is the ${p.name.replace(' Generator', '')} free to use?`, `Yes. The Troolify generator is free, needs no account, and runs in your browser. You can build and copy as many embeds as you need.`],
     [`Do I have to upload the ${label} link?`, `No. The tool reads the link in your browser and builds the code locally. Nothing you paste is sent to a server.`],
@@ -609,7 +611,7 @@ function articleFor(p) {
     sections: [
       {
         id: 'what',
-        heading: `What is a ${p.name.replace(' Generator', '')}?`,
+        heading: `What is ${articleA} ${label} embed code?`,
         icon: 'fa-solid fa-circle-info',
         html: `<p>It is a small browser tool that builds embeddable markup for ${label} content. You provide a public link. The tool validates it and writes the ${p.embedType} code you can paste into your site.</p><p>This is safer than copying a random snippet from a forum, and faster than reading the platform's developer documentation every time you need an embed.</p>`
       },
@@ -623,7 +625,7 @@ function articleFor(p) {
         id: 'how-it-works',
         heading: 'How the generated code works',
         icon: 'fa-solid fa-code',
-        html: `<p>This tool produces ${p.embedType}. ${p.why}</p><p>Typical size: ${p.size}. Requirement: ${p.requirement}.</p>`
+        html: `<p>This tool produces ${embedA} ${p.embedType}. ${p.why}</p><p>Typical size: ${p.size}. Requirement: ${p.requirement}.</p>`
       }
     ],
     steps: [
@@ -757,7 +759,954 @@ const newsPlatforms = newsBrands.map(function (b) {
   };
 });
 
-const selected = process.argv.includes('--news') ? newsPlatforms : platforms;
+const newPlatforms = [
+  {
+    "key": "airtable",
+    "name": "Airtable Embed Code Generator",
+    "file": "airtable-embed-code.html",
+    "icon": "fa-solid fa-table-cells-large",
+    "title": "Airtable Embed Code Generator - Free and Instant",
+    "metaDesc": "Turn a public Airtable base, table or view link into a responsive iframe. Preview the grid and copy the embed code - free, no sign-up.",
+    "desc": "Turn an Airtable base, table or view link into a clean iframe embed, preview it, and copy the code.",
+    "lead": "Airtable is where a lot of small teams keep their inventory, content calendar or client list. This generator turns a shared base, table or view into the iframe Airtable expects, so you can show a live grid on a project page without exporting a spreadsheet.",
+    "embedType": "iframe",
+    "size": "100% width, 533px default height",
+    "requirement": "The base or view must be shared publicly or with viewers",
+    "placement": "Project pages, client portals, event schedules and internal dashboards.",
+    "why": "The iframe points at airtable.com/embed with the app ID, table ID and optional view ID from your link. Airtable renders the grid inside the frame, so edits in the base appear on the page after a refresh.",
+    "useCases": [
+      [
+        "Content calendars",
+        "Share an editorial schedule with collaborators without giving them a seat."
+      ],
+      [
+        "Inventory previews",
+        "Show current stock or product status on a landing page."
+      ],
+      [
+        "Event schedules",
+        "Publish a live agenda that the organizer can update."
+      ]
+    ],
+    "tips": [
+      "Use a view URL if you want filters or hidden fields applied.",
+      "Share the base with viewers before publishing the embed.",
+      "Set the height close to the number of rows you expect.",
+      "Recheck permissions when a client leaves the workspace."
+    ],
+    "troubleshoot": "Private bases, deleted tables and views without public access show a sign-in screen. Open the link in a private window to confirm it is viewable.",
+    "keywords": [
+      "airtable embed code",
+      "airtable embed generator",
+      "embed airtable base",
+      "airtable iframe",
+      "embed airtable table",
+      "airtable view embed",
+      "add airtable to website",
+      "database embeds"
+    ]
+  },
+  {
+    "key": "apple-podcasts",
+    "name": "Apple Podcasts Embed Code Generator",
+    "file": "apple-podcasts-embed-code.html",
+    "icon": "fa-solid fa-play",
+    "title": "Apple Podcasts Embed Code Generator - Free Player",
+    "metaDesc": "Create an Apple Podcasts embed code for a public show or episode. Preview the player and copy the iframe - free, browser based, no sign-up.",
+    "desc": "Turn an Apple Podcasts show or episode link into a clean player embed you can preview and copy.",
+    "lead": "Podcast notes read better when readers can press play without leaving the page. This generator turns a public Apple Podcasts show or episode link into the official embed player with the right region and episode parameters, so the audio matches the article.",
+    "embedType": "iframe",
+    "size": "100% width, 175px for an episode, 450px for a show",
+    "requirement": "The show or episode must be public",
+    "placement": "Podcast notes, blog posts, guest pages and newsletter archives.",
+    "why": "The player points at embed.podcasts.apple.com with the show ID and, for a single episode, the i parameter from the share link. Apple renders the player inside the iframe, so the embed keeps working when the show adds new episodes.",
+    "useCases": [
+      [
+        "Podcast notes",
+        "Embed the exact episode a post discusses."
+      ],
+      [
+        "Guest pages",
+        "Let visitors hear an interview beside the guest bio."
+      ],
+      [
+        "Show directories",
+        "Give each show its own playable card."
+      ]
+    ],
+    "tips": [
+      "Use the show or episode link from Apple Podcasts, not a copied browser URL with tracking parameters.",
+      "Keep 175px for a single episode and 450px for a full show.",
+      "Use the country code from the share link so the right storefront loads.",
+      "Tell readers that playback may open the Podcasts app on mobile."
+    ],
+    "troubleshoot": "Removed shows, region-restricted episodes and private feeds will not play. Apple may also hand mobile visitors to the Podcasts app instead of playing inside the frame.",
+    "keywords": [
+      "apple podcasts embed code",
+      "apple podcasts embed generator",
+      "embed apple podcast",
+      "apple podcast player",
+      "podcast iframe",
+      "embed podcast episode",
+      "add podcast to website",
+      "audio embeds"
+    ]
+  },
+  {
+    "key": "bilibili",
+    "name": "Bilibili Embed Code Generator",
+    "file": "bilibili-embed-code.html",
+    "icon": "fa-solid fa-video",
+    "title": "Bilibili Embed Code Generator - Free Video Embed",
+    "metaDesc": "Generate a Bilibili embed code from a public video URL or BV ID. Set size and part, preview the player, and copy the iframe - free, no sign-up.",
+    "desc": "Turn a Bilibili video link or BV ID into a clean iframe embed with size and part controls.",
+    "lead": "Bilibili hosts a huge amount of gaming, animation, technology and commentary video. This generator turns a public video URL or BV ID into the player iframe Bilibili uses, so you can quote a clip without sending readers to a separate tab.",
+    "embedType": "iframe",
+    "size": "640 by 360 pixels default",
+    "requirement": "The video must be public and allow playback in your region",
+    "placement": "Blog posts, fandom pages, tutorials, event recaps and creator portfolios.",
+    "why": "The iframe points at player.bilibili.com with the BV ID, the selected part and quality flags. Bilibili renders the player inside the frame. Multi-part videos use the p parameter, which this tool reads from the URL or from the Part field.",
+    "useCases": [
+      [
+        "Game commentary",
+        "Embed a review or highlight beside your written analysis."
+      ],
+      [
+        "Tutorials",
+        "Place the exact demo next to the steps it explains."
+      ],
+      [
+        "Fandom pages",
+        "Collect source clips and fan commentary in one place."
+      ]
+    ],
+    "tips": [
+      "Use the BV ID from the video page, not a short b23.tv link.",
+      "Set the part number for multi-part videos.",
+      "Keep the player at 16:9 unless the source uses another ratio.",
+      "Check the video while logged out to catch region or account limits."
+    ],
+    "troubleshoot": "Region-locked, private, deleted or age-gated videos will not play. Some uploads also disable embedding even when the page itself is public.",
+    "keywords": [
+      "bilibili embed code",
+      "bilibili embed generator",
+      "embed bilibili video",
+      "bilibili iframe",
+      "bilibili player",
+      "embed bilibili on website",
+      "bilibili video embed",
+      "video embeds"
+    ]
+  },
+  {
+    "key": "calendly",
+    "name": "Calendly Embed Code Generator",
+    "file": "calendly-embed-code.html",
+    "icon": "fa-solid fa-calendar-check",
+    "title": "Calendly Embed Code Generator - Free Scheduling Frame",
+    "metaDesc": "Turn a public Calendly scheduling link into an iframe your visitors can book from. Set the height, preview it, and copy the code - no sign-up.",
+    "desc": "Embed a public Calendly event page so visitors can pick a time without leaving your site.",
+    "lead": "Sending visitors to a separate booking page adds a step where they can drop off. This generator turns a public Calendly link into an iframe that shows the live calendar in place, so a consultation or demo can be booked on the page where the visitor already is.",
+    "embedType": "iframe",
+    "size": "100% width, 700px default height",
+    "requirement": "The event must be public and still accepting bookings",
+    "placement": "Contact pages, service pages, sales pages and client portals.",
+    "why": "The iframe loads the same Calendly event page you would link to, inside your layout. Calendly handles availability, time zones, confirmation and reminders in the frame, so you do not need a separate booking integration.",
+    "useCases": [
+      [
+        "Consultations",
+        "Let prospects book a call from your services page."
+      ],
+      [
+        "Product demos",
+        "Remove the extra click between interest and a scheduled demo."
+      ],
+      [
+        "Interviews",
+        "Give candidates a direct way to choose a slot."
+      ]
+    ],
+    "tips": [
+      "Use the public event link, not the admin view of your calendar.",
+      "Set a height that shows the full month and time list.",
+      "Check the embed on mobile; Calendly stacks the calendar on small screens.",
+      "Keep a plain booking link beside the embed as a fallback."
+    ],
+    "troubleshoot": "Private event types, cancelled events and links with expired availability will show an error inside the frame. Confirm the event is still published in Calendly.",
+    "keywords": [
+      "calendly embed code",
+      "calendly embed generator",
+      "embed calendly",
+      "calendly iframe",
+      "add calendly to website",
+      "scheduling embed",
+      "booking embed",
+      "calendly on landing page"
+    ]
+  },
+  {
+    "key": "codepen",
+    "name": "CodePen Embed Code Generator",
+    "file": "codepen-embed-code.html",
+    "icon": "fa-solid fa-code",
+    "title": "CodePen Embed Code Generator - Free and Instant",
+    "metaDesc": "Generate a CodePen embed from a public pen URL. Choose the default tab, theme and height, preview the pen, and copy the iframe - no sign-up.",
+    "desc": "Turn a public CodePen pen into an iframe embed with a default tab, theme and height.",
+    "lead": "A CodePen link is a demo, a snippet and a lesson all at once. This generator turns a public pen into the embed CodePen recommends, with controls for the default tab and theme, so readers can see the result or inspect the source without leaving your article.",
+    "embedType": "iframe",
+    "size": "100% width, 400px default height",
+    "requirement": "The pen must be public",
+    "placement": "Tutorials, documentation, portfolio pages and bug reports.",
+    "why": "The iframe points at codepen.io/username/embed/pen-id with the default tab and theme parameters. CodePen renders the pen inside the frame, so updates to the public pen appear in the embed after a refresh.",
+    "useCases": [
+      [
+        "Tutorials",
+        "Show a runnable example beside the explanation."
+      ],
+      [
+        "Portfolios",
+        "Display an interactive piece without a separate case study page."
+      ],
+      [
+        "Bug reports",
+        "Embed a minimal reproduction that maintainers can inspect."
+      ]
+    ],
+    "tips": [
+      "Use the pen URL, not a collection or profile link.",
+      "Pick the Result tab when the visual output is the point.",
+      "Set a taller frame for pens with a lot of markup.",
+      "Confirm the pen is public before publishing the embed."
+    ],
+    "troubleshoot": "Private pens, deleted accounts and pens with restricted embedding will not render. If the frame is blank, open the pen in a private window to check access.",
+    "keywords": [
+      "codepen embed code",
+      "codepen embed generator",
+      "embed codepen",
+      "codepen iframe",
+      "codepen pen embed",
+      "add codepen to website",
+      "code demo embed",
+      "frontend embeds"
+    ]
+  },
+  {
+    "key": "codesandbox",
+    "name": "CodeSandbox Embed Code Generator",
+    "file": "codesandbox-embed-code.html",
+    "icon": "fa-solid fa-cube",
+    "title": "CodeSandbox Embed Code Generator - Free Preview",
+    "metaDesc": "Create a CodeSandbox embed from a public sandbox URL. Choose the theme and height, preview the editor, and copy the iframe - free, no sign-up.",
+    "desc": "Turn a public CodeSandbox sandbox into an iframe preview with a theme and height you control.",
+    "lead": "CodeSandbox is a fast way to share a working front-end project. This generator turns a public sandbox link into the embed CodeSandbox provides, so a tutorial or bug report can include a live editor instead of a static code block.",
+    "embedType": "iframe",
+    "size": "100% width, 500px default height",
+    "requirement": "The sandbox must be public",
+    "placement": "Tutorials, documentation, code reviews and portfolio pages.",
+    "why": "The iframe points at codesandbox.io/embed with the sandbox ID, a compact font size and optional theme. CodeSandbox renders the editor and preview inside the frame, so readers can inspect the files and run the project without cloning it.",
+    "useCases": [
+      [
+        "Tutorials",
+        "Give readers a runnable starting point for each lesson."
+      ],
+      [
+        "Code reviews",
+        "Embed a minimal reproduction beside the discussion."
+      ],
+      [
+        "Portfolios",
+        "Show an interactive build without hosting a separate demo."
+      ]
+    ],
+    "tips": [
+      "Use the sandbox URL, not a template or search page.",
+      "Hide navigation and set the theme to match your page.",
+      "Check that dependencies install cleanly in a fresh session.",
+      "Keep a plain sandbox link for readers who block scripts."
+    ],
+    "troubleshoot": "Private sandboxes, deleted accounts and sandboxes with blocked dependencies will not render. Open the link in a private window to confirm public access.",
+    "keywords": [
+      "codesandbox embed code",
+      "codesandbox embed generator",
+      "embed codesandbox",
+      "codesandbox iframe",
+      "codesandbox preview",
+      "add codesandbox to website",
+      "code editor embed",
+      "developer embeds"
+    ]
+  },
+  {
+    "key": "deezer",
+    "name": "Deezer Embed Code Generator",
+    "file": "deezer-embed-code.html",
+    "icon": "fa-solid fa-music",
+    "title": "Deezer Embed Code Generator - Free Music Player",
+    "metaDesc": "Turn a public Deezer track, album or playlist link into a playable widget. Choose height and theme, preview it, and copy the iframe - no sign-up.",
+    "desc": "Turn a Deezer track, album or playlist into a themed player embed with the right height.",
+    "lead": "A Deezer widget gives visitors a way to hear a release without leaving the page. This generator accepts public track, album and playlist links, then builds the official widget iframe with a sensible height and an optional dark theme.",
+    "embedType": "iframe",
+    "size": "90px for a track, 300px for an album or playlist",
+    "requirement": "The release must be public",
+    "placement": "Music blogs, artist pages, label catalogues and playlist roundups.",
+    "why": "The iframe points at widget.deezer.com with the content type, ID and theme from the share link. Deezer handles playback, account prompts and regional licensing inside the frame, so the embed stays small and stable.",
+    "useCases": [
+      [
+        "Artist pages",
+        "Feature a latest release or a full album."
+      ],
+      [
+        "Music blogs",
+        "Let readers sample the record a review discusses."
+      ],
+      [
+        "Playlist roundups",
+        "Embed a curated list in place."
+      ]
+    ],
+    "tips": [
+      "Use the share link from Deezer, not a copied browser URL with tracking parameters.",
+      "Set 90px for a single track and 300px for an album or playlist.",
+      "Use the dark theme on dark sites for a cleaner edge.",
+      "Tell readers that full playback may require a Deezer account."
+    ],
+    "troubleshoot": "Private playlists, region-restricted releases and removed albums will not play. Deezer may also ask logged-out listeners to sign in for full tracks.",
+    "keywords": [
+      "deezer embed code",
+      "deezer embed generator",
+      "embed deezer",
+      "deezer iframe",
+      "deezer widget",
+      "embed deezer playlist",
+      "add deezer to website",
+      "music embeds"
+    ]
+  },
+  {
+    "key": "figma",
+    "name": "Figma Embed Code Generator",
+    "file": "figma-embed-code.html",
+    "icon": "fa-solid fa-object-group",
+    "title": "Figma Embed Code Generator - Free Design Preview",
+    "metaDesc": "Turn a public Figma file, prototype or board link into a responsive embed. Set the height, preview the design, and copy the iframe - no sign-up.",
+    "desc": "Embed a public Figma file, prototype or board so visitors can view the design in place.",
+    "lead": "Figma files are often shared as screenshots that go stale the moment a designer moves a frame. This generator builds the official Figma embed from a public file, prototype or board link, so the design on your page stays current as the file changes.",
+    "embedType": "iframe",
+    "size": "100% width, 450px default height",
+    "requirement": "The file must allow public viewing",
+    "placement": "Portfolios, case studies, design system docs and client presentations.",
+    "why": "The iframe points at figma.com/embed with the original file URL passed as the url parameter. Figma renders the file inside the frame and keeps pan and zoom controls, so viewers can explore the design without an account when the file is public.",
+    "useCases": [
+      [
+        "Case studies",
+        "Show the final design beside the process story."
+      ],
+      [
+        "Design systems",
+        "Embed a component or style page in the documentation."
+      ],
+      [
+        "Client reviews",
+        "Let stakeholders open the latest file from a single link."
+      ]
+    ],
+    "tips": [
+      "Use a file, prototype or board link, not a team or community search page.",
+      "Set sharing to anyone with the link before publishing the embed.",
+      "Give the frame enough height for the canvas and toolbar.",
+      "Recheck public sharing after a workspace or plan change."
+    ],
+    "troubleshoot": "Private team files, expired links and files restricted to an organization show a permission error. Open the link in a private window to confirm public access.",
+    "keywords": [
+      "figma embed code",
+      "figma embed generator",
+      "embed figma",
+      "figma iframe",
+      "figma file embed",
+      "figma prototype embed",
+      "add figma to website",
+      "design embeds"
+    ]
+  },
+  {
+    "key": "adobe-xd",
+    "name": "Adobe XD Embed Code Generator",
+    "file": "adobe-xd-embed-code.html",
+    "icon": "fa-solid fa-pen-nib",
+    "sourceName": "Adobe XD",
+    "title": "Adobe XD Embed Code Generator - Free Link Card",
+    "metaDesc": "Create an Adobe XD embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public Adobe XD link into a branded card you can preview and paste anywhere.",
+    "lead": "An Adobe XD link is only useful when readers can see where it goes. This generator turns a public adobe.com page into a branded card that names Adobe XD, shows the destination, and fits any layout. It is the honest way to cite a design and prototyping page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public adobe.com page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "Adobe XD does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the Adobe XD name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Design portfolios",
+        "Show a prototype link beside the project it belongs to."
+      ],
+      [
+        "Client handoffs",
+        "Give clients a clear destination for the shared file."
+      ],
+      [
+        "Resource pages",
+        "Add a recognizable Adobe XD card to a design tools list."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public Adobe XD pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on adobe.com.",
+    "keywords": [
+      "adobe xd embed code",
+      "adobe xd embed generator",
+      "embed adobe xd",
+      "adobe xd link card",
+      "embed adobe xd on website",
+      "design and prototyping embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  },
+  {
+    "key": "airbnb",
+    "name": "Airbnb Embed Code Generator",
+    "file": "airbnb-embed-code.html",
+    "icon": "fa-solid fa-house",
+    "sourceName": "Airbnb",
+    "title": "Airbnb Embed Code Generator - Free Link Card",
+    "metaDesc": "Create an Airbnb embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public Airbnb link into a branded card you can preview and paste anywhere.",
+    "lead": "An Airbnb link is only useful when readers can see where it goes. This generator turns a public airbnb.com page into a branded card that names Airbnb, shows the destination, and fits any layout. It is the honest way to cite a travel and stays page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public airbnb.com page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "Airbnb does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the Airbnb name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Travel guides",
+        "Link a specific stay or experience beside your recommendation."
+      ],
+      [
+        "Destination pages",
+        "Give readers a direct route to the property you mention."
+      ],
+      [
+        "Trip recaps",
+        "Add a recognizable Airbnb card to a travel story."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public Airbnb pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on airbnb.com.",
+    "keywords": [
+      "airbnb embed code",
+      "airbnb embed generator",
+      "embed airbnb",
+      "airbnb link card",
+      "embed airbnb on website",
+      "travel and stays embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  },
+  {
+    "key": "amazon",
+    "name": "Amazon Embed Code Generator",
+    "file": "amazon-embed-code.html",
+    "icon": "fa-solid fa-bag-shopping",
+    "sourceName": "Amazon",
+    "title": "Amazon Embed Code Generator - Free Link Card",
+    "metaDesc": "Create an Amazon embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public Amazon link into a branded card you can preview and paste anywhere.",
+    "lead": "An Amazon link is only useful when readers can see where it goes. This generator turns a public amazon.com page into a branded card that names Amazon, shows the destination, and fits any layout. It is the honest way to cite a products and shopping page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public amazon.com page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "Amazon does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the Amazon name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Product roundups",
+        "Link each recommendation to its Amazon listing."
+      ],
+      [
+        "Buying guides",
+        "Give readers a direct route to the exact product you tested."
+      ],
+      [
+        "Resource pages",
+        "Add a recognizable Amazon card to a gear list."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public Amazon pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on amazon.com.",
+    "keywords": [
+      "amazon embed code",
+      "amazon embed generator",
+      "embed amazon",
+      "amazon link card",
+      "embed amazon on website",
+      "products and shopping embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  },
+  {
+    "key": "asana",
+    "name": "Asana Embed Code Generator",
+    "file": "asana-embed-code.html",
+    "icon": "fa-solid fa-list-check",
+    "sourceName": "Asana",
+    "title": "Asana Embed Code Generator - Free Link Card",
+    "metaDesc": "Create an Asana embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public Asana link into a branded card you can preview and paste anywhere.",
+    "lead": "An Asana link is only useful when readers can see where it goes. This generator turns a public asana.com page into a branded card that names Asana, shows the destination, and fits any layout. It is the honest way to cite a project management page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public asana.com page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "Asana does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the Asana name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Project hubs",
+        "Link the Asana project beside its brief."
+      ],
+      [
+        "Client portals",
+        "Give clients a clear destination for shared tasks."
+      ],
+      [
+        "Team resources",
+        "Add a recognizable Asana card to an internal tool list."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public Asana pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on asana.com.",
+    "keywords": [
+      "asana embed code",
+      "asana embed generator",
+      "embed asana",
+      "asana link card",
+      "embed asana on website",
+      "project management embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  },
+  {
+    "key": "bandcamp",
+    "name": "Bandcamp Embed Code Generator",
+    "file": "bandcamp-embed-code.html",
+    "icon": "fa-solid fa-music",
+    "sourceName": "Bandcamp",
+    "title": "Bandcamp Embed Code Generator - Free Link Card",
+    "metaDesc": "Create a Bandcamp embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public Bandcamp link into a branded card you can preview and paste anywhere.",
+    "lead": "A Bandcamp link is only useful when readers can see where it goes. This generator turns a public bandcamp.com page into a branded card that names Bandcamp, shows the destination, and fits any layout. It is the honest way to cite a music and releases page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public bandcamp.com page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "Bandcamp does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the Bandcamp name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Artist pages",
+        "Link a release beside the artist bio."
+      ],
+      [
+        "Music blogs",
+        "Give readers a direct route to the record you review."
+      ],
+      [
+        "Playlist roundups",
+        "Add a recognizable Bandcamp card to each pick."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public Bandcamp pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on bandcamp.com.",
+    "keywords": [
+      "bandcamp embed code",
+      "bandcamp embed generator",
+      "embed bandcamp",
+      "bandcamp link card",
+      "embed bandcamp on website",
+      "music and releases embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  },
+  {
+    "key": "behance",
+    "name": "Behance Embed Code Generator",
+    "file": "behance-embed-code.html",
+    "icon": "fa-solid fa-palette",
+    "sourceName": "Behance",
+    "title": "Behance Embed Code Generator - Free Link Card",
+    "metaDesc": "Create a Behance embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public Behance link into a branded card you can preview and paste anywhere.",
+    "lead": "A Behance link is only useful when readers can see where it goes. This generator turns a public behance.net page into a branded card that names Behance, shows the destination, and fits any layout. It is the honest way to cite a design portfolios page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public behance.net page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "Behance does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the Behance name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Design portfolios",
+        "Link a Behance project beside the work it belongs to."
+      ],
+      [
+        "Case studies",
+        "Give readers a direct route to the full project."
+      ],
+      [
+        "Resource pages",
+        "Add a recognizable Behance card to a design tools list."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public Behance pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on behance.net.",
+    "keywords": [
+      "behance embed code",
+      "behance embed generator",
+      "embed behance",
+      "behance link card",
+      "embed behance on website",
+      "design portfolios embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  },
+  {
+    "key": "bluesky",
+    "name": "Bluesky Embed Code Generator",
+    "file": "bluesky-embed-code.html",
+    "icon": "fa-solid fa-comment-dots",
+    "sourceName": "Bluesky",
+    "title": "Bluesky Embed Code Generator - Free Link Card",
+    "metaDesc": "Create a Bluesky embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public Bluesky link into a branded card you can preview and paste anywhere.",
+    "lead": "A Bluesky link is only useful when readers can see where it goes. This generator turns a public bsky.app page into a branded card that names Bluesky, shows the destination, and fits any layout. It is the honest way to cite a social posts page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public bsky.app page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "Bluesky does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the Bluesky name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Social proof",
+        "Link a real post beside a testimonial or case study."
+      ],
+      [
+        "News and commentary",
+        "Give readers a direct route to the original post."
+      ],
+      [
+        "Community pages",
+        "Add a recognizable Bluesky card to a social directory."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public Bluesky pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on bsky.app.",
+    "keywords": [
+      "bluesky embed code",
+      "bluesky embed generator",
+      "embed bluesky",
+      "bluesky link card",
+      "embed bluesky on website",
+      "social posts embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  },
+  {
+    "key": "booking",
+    "name": "Booking.com Embed Code Generator",
+    "file": "booking-embed-code.html",
+    "icon": "fa-solid fa-building",
+    "sourceName": "Booking.com",
+    "title": "Booking.com Embed Code Generator - Free Link Card",
+    "metaDesc": "Create a Booking.com embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public Booking.com link into a branded card you can preview and paste anywhere.",
+    "lead": "A Booking.com link is only useful when readers can see where it goes. This generator turns a public booking.com page into a branded card that names Booking.com, shows the destination, and fits any layout. It is the honest way to cite a hotels and travel page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public booking.com page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "Booking.com does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the Booking.com name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Travel guides",
+        "Link a specific property beside your recommendation."
+      ],
+      [
+        "Destination pages",
+        "Give readers a direct route to the hotel you mention."
+      ],
+      [
+        "Trip recaps",
+        "Add a recognizable Booking.com card to a travel story."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public Booking.com pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on booking.com.",
+    "keywords": [
+      "booking.com embed code",
+      "booking.com embed generator",
+      "embed booking.com",
+      "booking.com link card",
+      "embed booking.com on website",
+      "hotels and travel embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  },
+  {
+    "key": "deviantart",
+    "name": "DeviantArt Embed Code Generator",
+    "file": "deviantart-embed-code.html",
+    "icon": "fa-solid fa-paintbrush",
+    "sourceName": "DeviantArt",
+    "title": "DeviantArt Embed Code Generator - Free Link Card",
+    "metaDesc": "Create a DeviantArt embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public DeviantArt link into a branded card you can preview and paste anywhere.",
+    "lead": "A DeviantArt link is only useful when readers can see where it goes. This generator turns a public deviantart.com page into a branded card that names DeviantArt, shows the destination, and fits any layout. It is the honest way to cite an art and illustration page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public deviantart.com page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "DeviantArt does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the DeviantArt name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Artist pages",
+        "Link a gallery or artwork beside the bio."
+      ],
+      [
+        "Fan pages",
+        "Give readers a direct route to the original piece."
+      ],
+      [
+        "Resource pages",
+        "Add a recognizable DeviantArt card to an art tools list."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public DeviantArt pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on deviantart.com.",
+    "keywords": [
+      "deviantart embed code",
+      "deviantart embed generator",
+      "embed deviantart",
+      "deviantart link card",
+      "embed deviantart on website",
+      "art and illustration embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  },
+  {
+    "key": "dribbble",
+    "name": "Dribbble Embed Code Generator",
+    "file": "dribbble-embed-code.html",
+    "icon": "fa-solid fa-circle-nodes",
+    "sourceName": "Dribbble",
+    "title": "Dribbble Embed Code Generator - Free Link Card",
+    "metaDesc": "Create a Dribbble embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public Dribbble link into a branded card you can preview and paste anywhere.",
+    "lead": "A Dribbble link is only useful when readers can see where it goes. This generator turns a public dribbble.com page into a branded card that names Dribbble, shows the destination, and fits any layout. It is the honest way to cite a design shots page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public dribbble.com page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "Dribbble does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the Dribbble name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Design portfolios",
+        "Link a shot or profile beside the project it belongs to."
+      ],
+      [
+        "Inspiration pages",
+        "Give readers a direct route to the original shot."
+      ],
+      [
+        "Resource pages",
+        "Add a recognizable Dribbble card to a design tools list."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public Dribbble pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on dribbble.com.",
+    "keywords": [
+      "dribbble embed code",
+      "dribbble embed generator",
+      "embed dribbble",
+      "dribbble link card",
+      "embed dribbble on website",
+      "design shots embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  },
+  {
+    "key": "dropbox",
+    "name": "Dropbox Embed Code Generator",
+    "file": "dropbox-embed-code.html",
+    "icon": "fa-solid fa-box",
+    "sourceName": "Dropbox",
+    "title": "Dropbox Embed Code Generator - Free Link Card",
+    "metaDesc": "Create a Dropbox embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public Dropbox link into a branded card you can preview and paste anywhere.",
+    "lead": "A Dropbox link is only useful when readers can see where it goes. This generator turns a public dropbox.com page into a branded card that names Dropbox, shows the destination, and fits any layout. It is the honest way to cite a shared files page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public dropbox.com page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "Dropbox does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the Dropbox name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Resource pages",
+        "Link a shared file or folder beside its description."
+      ],
+      [
+        "Client handoffs",
+        "Give clients a clear destination for the deliverable."
+      ],
+      [
+        "Team hubs",
+        "Add a recognizable Dropbox card to an internal tool list."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public Dropbox pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on dropbox.com.",
+    "keywords": [
+      "dropbox embed code",
+      "dropbox embed generator",
+      "embed dropbox",
+      "dropbox link card",
+      "embed dropbox on website",
+      "shared files embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  },
+  {
+    "key": "etsy",
+    "name": "Etsy Embed Code Generator",
+    "file": "etsy-embed-code.html",
+    "icon": "fa-solid fa-store",
+    "sourceName": "Etsy",
+    "title": "Etsy Embed Code Generator - Free Link Card",
+    "metaDesc": "Create an Etsy embed code from a public page link. Preview the branded card and copy the HTML - free, browser based, no sign-up.",
+    "desc": "Turn a public Etsy link into a branded card you can preview and paste anywhere.",
+    "lead": "An Etsy link is only useful when readers can see where it goes. This generator turns a public etsy.com page into a branded card that names Etsy, shows the destination, and fits any layout. It is the honest way to cite a handmade and vintage shopping page when the platform does not offer a general iframe.",
+    "embedType": "branded link card",
+    "size": "600px default max width, responsive down to mobile",
+    "requirement": "A public etsy.com page URL",
+    "placement": "Blog posts, resource pages, roundups, client portals and newsletters.",
+    "why": "Etsy does not provide a general iframe for every page, and many product or account pages block framing. The generated code is a small anchor card with the Etsy name, mark and destination URL, so readers can open the original in a new tab without the layout breaking.",
+    "useCases": [
+      [
+        "Gift guides",
+        "Link each pick to its Etsy listing."
+      ],
+      [
+        "Maker pages",
+        "Give readers a direct route to the shop you feature."
+      ],
+      [
+        "Resource pages",
+        "Add a recognizable Etsy card to a shopping list."
+      ]
+    ],
+    "tips": [
+      "Use the canonical page URL, not a tracking or short link.",
+      "Keep the card under 600px in narrow sidebars and email layouts.",
+      "Leave the destination URL visible so readers know they are leaving your site.",
+      "Recheck the link before publishing; shared pages can be moved or made private."
+    ],
+    "troubleshoot": "Only public Etsy pages can be linked. Private files, account-only screens, removed listings and region locks may ask the reader to sign in or show an error on etsy.com.",
+    "keywords": [
+      "etsy embed code",
+      "etsy embed generator",
+      "embed etsy",
+      "etsy link card",
+      "embed etsy on website",
+      "handmade and vintage shopping embed",
+      "branded link card",
+      "social link embeds"
+    ],
+    "popular": false
+  }
+];
+
+const selected = process.argv.includes('--news') ? newsPlatforms : process.argv.includes('--new') ? newPlatforms : platforms;
 selected.forEach(add);
 const reg = registerTools(entries);
 console.log('Embed tools created:', entries.length, 'registered:', reg.added, 'skipped:', reg.skipped);

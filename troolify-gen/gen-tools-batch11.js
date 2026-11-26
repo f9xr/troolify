@@ -463,7 +463,7 @@ add({
     '<div class="result-tile"><span class="rt-label">Over 40 h</span><span class="rt-value"id="tsOt">&ndash;</span></div>' +
     '<div class="result-tile"><span class="rt-label">Days worked</span><span class="rt-value"id="tsDays">&ndash;</span></div>' +
     '</div></div>'),
-  css: '.ts-grid{display:flex;flex-direction:column;gap:8px}.ts-row{display:grid;grid-template-columns:46px 1fr 1fr 76px 78px;gap:8px;align-items:center}.ts-row input{background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:9px;padding:8px 9px;font-family:inherit;font-size:13.5px;width:100%;box-sizing:border-box}.ts-head span{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700}.ts-day{font-weight:700;font-size:12.5px;color:var(--muted)}.ts-out{font-size:13.5px;text-align:right}@media(max-width:560px){.ts-row{grid-template-columns:40px 1fr 1fr 62px 66px;gap:6px}}',
+  css: '.ts-grid{display:flex;flex-direction:column;gap:8px}.ts-row{display:grid;grid-template-columns:46px 1fr 1fr 76px 78px;gap:8px;align-items:center}.ts-row input{background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:9px;padding:8px 9px;font-family:inherit;font-size:13.5px;width:100%;box-sizing:border-box}.ts-head span{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700}.ts-day{font-weight:700;font-size:12.5px;color:var(--muted)}.ts-out{font-size:13.5px;text-align:right}@media(max-width:560px){.ts-row{grid-template-columns:40px 1fr 1fr 62px 66px;gap:6px}}',
   js: JS_PREFIX + `
     function toMins(v){var a=String(v).split(":");return (+a[0])*60+(+a[1]);}
     function dayMins(i){

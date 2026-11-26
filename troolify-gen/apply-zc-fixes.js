@@ -74,7 +74,7 @@ function extractSteps(h) {
   return null;
 }
 
-const QUICK_START = '<section class="quick-answer"aria-label="Quick answer"style="margin:18px 0 0;padding:14px 16px;border:1px solid rgba(96,165,250,.28);border-radius:14px;background:linear-gradient(180deg,rgba(59,130,246,.12),rgba(59,130,246,.03))"><p style="margin:0;font-size:15px;line-height:1.6;color:var(--ink)"><strong style="color:#93C5FD">Quick answer:</strong> ';
+const QUICK_START = '<section class="quick-answer"aria-label="Quick answer"style="margin:18px 0 0;padding:14px 16px;border:1px solid rgba(169,158,224,.28);border-radius:14px;background:linear-gradient(180deg,rgba(121,98,140,.12),rgba(121,98,140,.03))"><p style="margin:0;font-size:15px;line-height:1.6;color:var(--ink)"><strong style="color:#c8bff0">Quick answer:</strong> ';
 
 let howTo = 0, article = 0, quick = 0, skipped = { howTo: 0, article: 0, quick: 0 };
 const touched = [];

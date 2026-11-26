@@ -32,8 +32,8 @@ const CHART_CSS =
   '.eg-chart-wrap{max-height:280px;overflow:auto;margin-top:14px;border:1px solid var(--border);border-radius:12px}' +
   '.eg-chart{width:100%;border-collapse:collapse;font-size:13.5px}' +
   '.eg-chart th,.eg-chart td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}' +
-  '.eg-chart thead th{position:sticky;top:0;background:#1B2028;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}' +
-  '.eg-chart tr.on td{background:rgba(59,130,246,.15);font-weight:700}';
+  '.eg-chart thead th{position:sticky;top:0;background:#150f23;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}' +
+  '.eg-chart tr.on td{background:rgba(121,98,140,.15);font-weight:700}';
 
 const ROW_CSS =
   '.gr-head,.gr-row{display:grid;grid-template-columns:1.5fr .9fr .9fr auto;gap:8px;align-items:center}' +

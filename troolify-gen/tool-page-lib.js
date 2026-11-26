@@ -30,33 +30,49 @@ function faqLd(faq) {
 
 function buildJsonLd(spec, url) {
   const cat = CATMAP[spec.folder] || { name: spec.catName || spec.folder, icon: 'fa-solid fa-cube' };
+  const ORG_ID = BASE + '/#organization';
+  const SITE_ID = BASE + '/#website';
   const breadcrumb = {
-    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: BASE + '/index.html' },
       { '@type': 'ListItem', position: 2, name: 'Tools', item: BASE + '/tools/index.html' },
       { '@type': 'ListItem', position: 3, name: cat.name, item: BASE + '/tools/' + spec.folder + '/' },
       { '@type': 'ListItem', position: 4, name: spec.name, item: url }
     ]
   };
+  const publisher = { '@type': 'Organization', '@id': ORG_ID, name: 'Troolify', url: BASE + '/', logo: { '@type': 'ImageObject', url: BASE + '/assets/images/logo_nobg.webp', width: 1407, height: 768 } };
   const app = {
-    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: spec.name, url,
+    '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': url + '#software', name: spec.name, url,
     applicationCategory: 'UtilitiesApplication', applicationSubCategory: spec.subApp || spec.tag,
+    applicationSuite: 'Troolify',
     operatingSystem: 'Any (web browser)', featureList: spec.featureList || [],
+    browserRequirements: 'Requires JavaScript. Requires HTML5.',
+    inLanguage: 'en', isAccessibleForFree: true,
     description: spec.metaDesc,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     datePublished: DATE, dateModified: DATE,
     author: { '@type': 'Organization', name: 'F9XR Development Team', url: 'https://f9xr.org/' },
-    publisher: { '@type': 'Organization', name: 'Troolify', url: BASE + '/', logo: { '@type': 'ImageObject', url: BASE + '/assets/images/logo_nobg.webp', width: 1407, height: 768 } }
+    publisher
   };
   const article = {
-    '@context': 'https://schema.org', '@type': 'Article', headline: spec.article.title,
+    '@context': 'https://schema.org', '@type': 'Article', '@id': url + '#article', headline: spec.article.title,
     description: spec.metaDesc, image: BASE + '/assets/images/og-image.jpg',
     datePublished: DATE, dateModified: DATE, mainEntityOfPage: url,
+    inLanguage: 'en', isAccessibleForFree: true,
     author: { '@type': 'Organization', name: 'F9XR Development Team', url: 'https://f9xr.org/' },
-    publisher: { '@type': 'Organization', name: 'Troolify', url: BASE + '/', logo: { '@type': 'ImageObject', url: BASE + '/assets/images/logo_nobg.webp', width: 1407, height: 768 } }
+    publisher
   };
-  const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: JSON.parse(faqLd(spec.article.faq)) };
-  return [breadcrumb, app, article, faq].map(o => '<script type="application/ld+json">' + JSON.stringify(o) + '</script>').join('');
+  const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': url + '#faq', inLanguage: 'en', mainEntity: JSON.parse(faqLd(spec.article.faq)) };
+  const webpage = {
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage', url,
+    name: spec.title, description: spec.metaDesc,
+    isPartOf: { '@id': SITE_ID },
+    about: { '@id': url + '#software' },
+    breadcrumb: { '@id': url + '#breadcrumb' },
+    primaryImageOfPage: { '@type': 'ImageObject', url: BASE + '/assets/images/og-image.jpg', width: 1200, height: 630 },
+    inLanguage: 'en', isAccessibleForFree: true, dateModified: DATE
+  };
+  return [webpage, breadcrumb, app, article, faq].map(o => '<script type="application/ld+json">' + JSON.stringify(o) + '</script>').join('');
 }
 
 /* Default page-specific CSS so every generated page renders cleanly.
@@ -66,20 +82,20 @@ const BASE_CSS =
   '@media(min-width:820px){.io-grid.two{grid-template-columns:1fr 1fr}}' +
   '.io-field{display:flex;flex-direction:column;gap:6px}' +
   '.io-field label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}' +
-  '.io-field textarea{min-height:220px;width:100%;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:12px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;resize:vertical}' +
-  '.io-field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.15);outline:none}' +
-  '.io-field input,.io-field select{background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;width:100%;box-sizing:border-box}' +
-  '.result-card{background:linear-gradient(180deg,rgba(59,130,246,.12),rgba(59,130,246,.03));border:1px solid rgba(96,165,250,.25);border-radius:14px;padding:16px;margin-top:14px}' +
+  '.io-field textarea{min-height:220px;width:100%;box-sizing:border-box;background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:12px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;resize:vertical}' +
+  '.io-field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(121,98,140,.15);outline:none}' +
+  '.io-field input,.io-field select{background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;width:100%;box-sizing:border-box}' +
+  '.result-card{background:linear-gradient(180deg,rgba(121,98,140,.12),rgba(121,98,140,.03));border:1px solid rgba(169,158,224,.25);border-radius:14px;padding:16px;margin-top:14px}' +
   '.result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}' +
   '.result-tile{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px}' +
   '.rt-label{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}' +
-  '.rt-value{font-size:18px;font-weight:800;color:#93C5FD;margin-top:2px;word-break:break-word}' +
+  '.rt-value{font-size:18px;font-weight:800;color:#c8bff0;margin-top:2px;word-break:break-word}' +
   '.rt-sub{font-size:12px;color:var(--muted);margin-top:2px}' +
   '.field{display:flex;flex-direction:column;gap:6px}' +
   '.field label{font-size:12.5px;font-weight:700;color:var(--muted)}' +
-  '.field input,.field select,.field textarea{background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;width:100%;box-sizing:border-box}' +
+  '.field input,.field select,.field textarea{background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;width:100%;box-sizing:border-box}' +
   '.row3{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:640px){.row3{grid-template-columns:1fr 1fr 1fr}}' +
-  '.stat b{color:#93C5FD}' +
+  '.stat b{color:#c8bff0}' +
   '.btn-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:14px}';
 
 function tocHtml(items) {
@@ -135,12 +151,12 @@ function buildPage(spec) {
   const related = spec.related || [];
   const article = buildArticle(Object.assign({ toolName: spec.name }, spec.article));
 
-  const head = '<!doctypehtml><html lang="en"><head><meta charset="UTF-8"><meta name="viewport"content="width=device-width,initial-scale=1">' +
+  const head = '<!doctypehtml><html lang="en"><head><meta charset="UTF-8"><meta name="viewport"content="width=device-width,initial-scale=1,viewport-fit=cover">' +
     '<title>' + spec.title + '</title>' +
     '<meta name="description"content="' + spec.metaDesc + '">' +
     '<meta name="author"content="F9XR Development Team">' +
     '<meta name="robots"content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">' +
-    '<meta name="theme-color"content="#212529">' +
+    '<meta name="theme-color"content="#1f1633">' +
     '<link rel="canonical"href="' + url + '">' +
     '<meta property="og:site_name"content="Troolify">' +
     '<meta property="og:locale"content="en_US">' +
@@ -150,15 +166,23 @@ function buildPage(spec) {
     '<meta property="og:url"content="' + url + '">' +
     '<meta property="og:image"content="' + BASE + '/assets/images/og-image.jpg">' +
     '<meta property="og:image:width"content="1200"><meta property="og:image:height"content="630">' +
+    '<meta property="og:image:type"content="image/jpeg">' +
+    '<meta property="og:image:alt"content="Troolify - free online tools that run in your browser">' +
     '<meta property="article:published_time"content="' + DATE + '">' +
     '<meta property="article:modified_time"content="' + DATE + '">' +
     '<meta property="article:section"content="' + cat.name + '">' +
     '<meta property="article:tag"content="' + spec.tag + '">' +
     '<meta property="article:tag"content="' + cat.name + '">' +
     '<meta name="twitter:card"content="summary_large_image">' +
+    '<meta name="twitter:site"content="@f9xrteam">' +
+    '<meta name="twitter:creator"content="@f9xrteam">' +
     '<meta name="twitter:title"content="' + spec.title + '">' +
     '<meta name="twitter:description"content="' + spec.metaDesc + '">' +
     '<meta name="twitter:image"content="' + BASE + '/assets/images/og-image.jpg">' +
+    '<meta name="twitter:image:alt"content="Troolify - free online tools that run in your browser">' +
+    '<meta name="color-scheme"content="dark light">' +
+    '<meta name="format-detection"content="telephone=no">' +
+    '<meta name="referrer"content="strict-origin-when-cross-origin">' +
     buildJsonLd(spec, url) +
     '<link rel="icon"type="image/webp"href="../../assets/images/favicon.webp">' +
     '<link rel="icon"type="image/x-icon"href="../../assets/images/favicon.ico">' +
@@ -180,11 +204,11 @@ function buildPage(spec) {
     '<meta name="google-adsense-account"content="ca-pub-9769892721842144">' +
     '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9769892721842144"crossorigin="anonymous"></script></head>';
 
-  const noscript = '<body data-layout="tool"' + (spec.bodyAttrs ? ' ' + spec.bodyAttrs : '') + '><noscript><nav aria-label="Primary"style="position:static;display:block;padding:1rem 1.5rem;background:#212529;border-bottom:1px solid #343A40;text-align:center;font-size:0.9rem;">' +
-    '<a href="../../"style="color:#F8F9FA;margin:0 0.75rem;text-decoration:none;">Home</a> ' +
-    '<a href="../../tools/"style="color:#F8F9FA;margin:0 0.75rem;text-decoration:none;">Tools</a> ' +
-    '<a href="../../pages/about.html"style="color:#F8F9FA;margin:0 0.75rem;text-decoration:none;">About</a> ' +
-    '<a href="../../pages/contact.html"style="color:#F8F9FA;margin:0 0.75rem;text-decoration:none;">Contact</a></nav></noscript>';
+  const noscript = '<body data-layout="tool"' + (spec.bodyAttrs ? ' ' + spec.bodyAttrs : '') + '><noscript><nav aria-label="Primary"style="position:static;display:block;padding:1rem 1.5rem;background:#1f1633;border-bottom:1px solid #150f23;text-align:center;font-size:0.9rem;">' +
+    '<a href="../../"style="color:#ffffff;margin:0 0.75rem;text-decoration:none;">Home</a> ' +
+    '<a href="../../tools/"style="color:#ffffff;margin:0 0.75rem;text-decoration:none;">Tools</a> ' +
+    '<a href="../../pages/about.html"style="color:#ffffff;margin:0 0.75rem;text-decoration:none;">About</a> ' +
+    '<a href="../../pages/contact.html"style="color:#ffffff;margin:0 0.75rem;text-decoration:none;">Contact</a></nav></noscript>';
 
   const hero = '<main class="tool-main"id="main"tabindex="-1"><div class="container"><div class="tool-head hero">' +
     '<nav class="breadcrumbs"aria-label="Breadcrumb"><ol>' +
@@ -193,7 +217,8 @@ function buildPage(spec) {
     '<li><a href="./">' + cat.name + '</a></li>' +
     '<li class="current"aria-current="page">' + spec.name + '</li></ol></nav>' +
     '<div class="hero-main"><span class="tool-badge"><span class="dot"></span>' + (spec.badge || '100% client-side &middot; zero data retention') + '</span>' +
-    '<h1>' + spec.name + '</h1><p>' + spec.desc + '</p></div>' +
+    '<h1>' + spec.name + '</h1><p>' + spec.desc + '</p>' +
+    '<p class="tool-updated"><i class="fa-solid fa-clock-rotate-left"aria-hidden="true"></i>Last updated <time datetime="' + DATE + '">' + DATE_LABEL + '</time></p></div>' +
     '<div class="hero-box hero-cat"><h3 class="hero-box-title"><i class="fa-solid fa-folder-open"></i>Category</h3>' +
     '<div class="tool-meta"><span class="tool-tag"><i class="fa-solid fa-tag"></i>' + spec.tag + '</span> ' +
     '<a class="tool-cat"href="./"aria-label="Browse ' + esc(cat.name) + ' category"><i class="fa-solid fa-folder"></i>' + cat.name + '</a></div></div>' +
@@ -205,7 +230,7 @@ function buildPage(spec) {
     '<div class="tool-details">' +
     '<div class="detail-row"><span class="detail-label"><i class="fa-solid fa-pen-nib"></i>Published by</span><a class="detail-value"href="https://f9xr.org/"target="_blank"rel="noopener">F9XR Development Team</a></div>' +
     '<div class="detail-row"><span class="detail-label"><i class="fa-solid fa-check-double"></i>Reviewed by</span><a class="detail-value"href="../../press/editorial-policies.html">Review Board</a></div>' +
-    '<div class="detail-row"><span class="detail-label"><i class="fa-solid fa-clock-rotate-left"></i>Last updated</span><span class="detail-value">' + DATE_LABEL + '</span></div>' +
+    '<div class="detail-row"><span class="detail-label"><i class="fa-solid fa-clock-rotate-left"></i>Last updated</span><span class="detail-value"><time datetime="' + DATE + '">' + DATE_LABEL + '</time></span></div>' +
     '</div></div></div>';
 
   const disclaimer = '<aside class="disclaimer"aria-label="Disclaimer"><i class="fa-solid fa-circle-info"></i><p>Disclaimer: Whilst every effort has been made in building our tools, we are not to be held liable for any damages or monetary losses arising out of or in connection with their use. <a href="../../press/disclaimer.html">Full disclaimer</a>.</p></aside>';

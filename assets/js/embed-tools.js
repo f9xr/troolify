@@ -530,15 +530,182 @@
     }
   };
 
+  /* ---------------------- product, design and booking platforms ---------------------- */
+
+  P.airtable = {
+    name: "Airtable",
+    icon: "fa-solid fa-table-cells-large",
+    label: "Airtable base, table or view URL",
+    placeholder: "https://airtable.com/appXXXXXXXXXXXXXX/tblXXXXXXXXXXXXXX/viwXXXXXXXXXXXXXX",
+    hint: "Paste a base, table or view URL, or the full Airtable iframe.",
+    embedType: "iframe",
+    fields: [{ id: "height", label: "Height (px)", type: "number", value: 533, min: 200, max: 1200 }],
+    build: function (v) {
+      var u = http(pick(v.url));
+      var m = u.match(/airtable\.com\/(?:embed\/)?(app[A-Za-z0-9]+)\/([A-Za-z0-9]+)(?:\/([A-Za-z0-9]+))?/i);
+      if (!m) return { error: "Paste an Airtable base, table or view URL. The URL should contain an app ID that starts with app." };
+      var src = "https://airtable.com/embed/" + m[1] + "/" + m[2] + (m[3] ? "/" + m[3] : "");
+      var h = num(v, "height", 533, 200, 1200);
+      return { code: iframe(src, "100%", h, 'style="background:transparent;border:none" allowfullscreen'), note: "The base must be shared publicly or with the people who will view it. Private bases show a sign-in screen inside the frame." };
+    }
+  };
+
+  P["apple-podcasts"] = {
+    name: "Apple Podcasts",
+    icon: "fa-solid fa-play",
+    label: "Apple Podcasts show or episode URL",
+    placeholder: "https://podcasts.apple.com/us/podcast/show-name/id1234567890?i=1000123456789",
+    hint: "Paste a show or episode link, or the full embed code from Apple Podcasts.",
+    embedType: "iframe",
+    fields: [{ id: "height", label: "Height (px)", type: "number", value: 175, min: 100, max: 800 }],
+    build: function (v) {
+      var u = http(pick(v.url));
+      var m = u.match(/podcasts\.apple\.com\/(?:([a-z]{2})\/)?podcast\/(?:[^\/]+\/)?id(\d+)/i);
+      if (!m) return { error: "Paste an Apple Podcasts show or episode URL that contains /podcast/ and an id." };
+      var region = (m[1] || "us").toLowerCase();
+      var qi = u.match(/[?&]i=(\d+)/);
+      var src = "https://embed.podcasts.apple.com/" + region + "/podcast/id" + m[2] + (qi ? "?i=" + qi[1] : "");
+      var h = num(v, "height", qi ? 175 : 450, 100, 800);
+      return { code: iframe(src, "100%", h, 'style="max-width:660px;overflow:hidden;background:transparent;border-radius:10px" allow="autoplay *; encrypted-media *; fullscreen *" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"'), note: "Apple may ask listeners to open the Podcasts app for playback, but the embed renders for every public show." };
+    }
+  };
+
+  P.bilibili = {
+    name: "Bilibili",
+    icon: "fa-solid fa-video",
+    label: "Bilibili video URL or BV ID",
+    placeholder: "https://www.bilibili.com/video/BV1xx411c7mD",
+    hint: "Paste a video URL or a BV ID. Multi-part videos also accept the p parameter.",
+    embedType: "iframe",
+    fields: [
+      { id: "width", label: "Width (px)", type: "number", value: 640, min: 240, max: 1280 },
+      { id: "height", label: "Height (px)", type: "number", value: 360, min: 160, max: 900 },
+      { id: "page", label: "Part (p)", type: "number", value: 1, min: 1, max: 99 }
+    ],
+    build: function (v) {
+      var u = http(pick(v.url));
+      var m = u.match(/(BV[0-9A-Za-z]{10})/i);
+      if (!m) return { error: "Could not find a Bilibili BV ID. Paste a video URL or the BV ID from the page." };
+      var p = u.match(/[?&]p=(\d+)/) || [null, v.page];
+      var page = Math.max(1, parseInt(p[1] || "1", 10) || 1);
+      var w = num(v, "width", 640, 240, 1280);
+      var h = num(v, "height", 360, 160, 900);
+      var src = "https://player.bilibili.com/player.html?bvid=" + m[1] + "&page=" + page + "&high_quality=1&danmaku=0";
+      return { code: iframe(src, w, h, 'scrolling="no" allowfullscreen'), note: "Some videos restrict embedding or require a Bilibili account. Region-locked videos will not play outside their market." };
+    }
+  };
+
+  P.calendly = {
+    name: "Calendly",
+    icon: "fa-solid fa-calendar-check",
+    label: "Calendly scheduling link",
+    placeholder: "https://calendly.com/your-name/30min",
+    hint: "Paste a public Calendly event link, or the full embed code from Calendly.",
+    embedType: "iframe",
+    fields: [{ id: "height", label: "Height (px)", type: "number", value: 700, min: 300, max: 1200 }],
+    build: function (v) {
+      var u = http(pick(v.url));
+      if (!/^https?:\/\/(?:www\.)?calendly\.com\/[A-Za-z0-9_-]+/i.test(u)) return { error: "Paste a public Calendly link such as https://calendly.com/your-name/30min." };
+      var h = num(v, "height", 700, 300, 1200);
+      return { code: iframe(u, "100%", h, 'style="border:0;min-width:320px" allowfullscreen'), note: "The event must be public and still accepting bookings. Cancelled or private event types show an error inside the frame." };
+    }
+  };
+
+  P.codepen = {
+    name: "CodePen",
+    icon: "fa-solid fa-code",
+    label: "CodePen pen URL",
+    placeholder: "https://codepen.io/username/pen/abcDEF",
+    hint: "Paste a pen URL, or the full embed code from CodePen.",
+    embedType: "iframe",
+    fields: [
+      { id: "height", label: "Height (px)", type: "number", value: 400, min: 160, max: 1200 },
+      { id: "tab", label: "Default tab", type: "select", value: "result", options: [["result", "Result"], ["html", "HTML"], ["css", "CSS"], ["js", "JS"]] },
+      { id: "theme", label: "Theme", type: "select", value: "dark", options: [["dark", "Dark"], ["light", "Light"]] }
+    ],
+    build: function (v) {
+      var u = http(pick(v.url));
+      var m = u.match(/codepen\.io\/([^\/\s]+)\/(?:pen|embed)\/([A-Za-z0-9]+)/i);
+      if (!m) return { error: "Paste a CodePen pen URL in the form codepen.io/username/pen/id." };
+      var h = num(v, "height", 400, 160, 1200);
+      var tab = ["result", "html", "css", "js"].indexOf(v.tab) === -1 ? "result" : v.tab;
+      var theme = v.theme === "light" ? "light" : "dark";
+      var src = "https://codepen.io/" + m[1] + "/embed/" + m[2] + "?default-tab=" + tab + "&theme-id=" + theme;
+      return { code: iframe(src, "100%", h, 'scrolling="no" allowtransparency="true" allowfullscreen'), note: "Pens marked private cannot be embedded. If the preview is blank, open the pen and confirm it is public." };
+    }
+  };
+
+  P.codesandbox = {
+    name: "CodeSandbox",
+    icon: "fa-solid fa-cube",
+    label: "CodeSandbox sandbox URL",
+    placeholder: "https://codesandbox.io/s/example-sandbox-id",
+    hint: "Paste a sandbox URL, or the full embed code from CodeSandbox.",
+    embedType: "iframe",
+    fields: [
+      { id: "height", label: "Height (px)", type: "number", value: 500, min: 200, max: 1200 },
+      { id: "theme", label: "Theme", type: "select", value: "dark", options: [["dark", "Dark"], ["light", "Light"]] }
+    ],
+    build: function (v) {
+      var u = http(pick(v.url));
+      var m = u.match(/codesandbox\.io\/(?:s|embed)\/([A-Za-z0-9-]+)/i);
+      if (!m) return { error: "Paste a CodeSandbox URL that contains /s/ or /embed/ and the sandbox ID." };
+      var h = num(v, "height", 500, 200, 1200);
+      var theme = v.theme === "light" ? "light" : "dark";
+      var src = "https://codesandbox.io/embed/" + m[1] + "?fontsize=14&hidenavigation=1&theme=" + theme;
+      return { code: iframe(src, "100%", h, 'style="border:0;border-radius:8px;overflow:hidden" allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking" sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"'), note: "Private sandboxes and sandboxes from a deleted account will not render. Open the link in a private window to confirm public access." };
+    }
+  };
+
+  P.deezer = {
+    name: "Deezer",
+    icon: "fa-solid fa-music",
+    label: "Deezer track, album or playlist URL",
+    placeholder: "https://www.deezer.com/album/302127",
+    hint: "Paste a track, album or playlist link, or the full embed code from Deezer.",
+    embedType: "iframe",
+    fields: [
+      { id: "height", label: "Height (px)", type: "number", value: 300, min: 80, max: 800 },
+      { id: "theme", label: "Theme", type: "select", value: "light", options: [["light", "Light"], ["dark", "Dark"]] }
+    ],
+    build: function (v) {
+      var u = http(pick(v.url));
+      var m = u.match(/deezer\.com\/(?:[a-z]{2}\/)?(track|album|playlist)\/(\d+)/i);
+      if (!m) return { error: "Paste a Deezer track, album or playlist URL. Artist pages cannot be embedded with the Deezer widget." };
+      var type = m[1].toLowerCase();
+      var h = num(v, "height", type === "track" ? 90 : 300, 80, 800);
+      var theme = v.theme === "dark" ? "dark" : "light";
+      var src = "https://widget.deezer.com/widget/" + theme + "/" + type + "/" + m[2];
+      return { code: iframe(src, "100%", h, 'style="border:0;border-radius:10px" allow="encrypted-media; clipboard-write"'), note: "Deezer may limit full playback by country or account. The widget still renders the cover and track list for public releases." };
+    }
+  };
+
+  P.figma = {
+    name: "Figma",
+    icon: "fa-solid fa-object-group",
+    label: "Figma file, prototype or board URL",
+    placeholder: "https://www.figma.com/file/abc123/Design-Name",
+    hint: "Paste a Figma file, prototype or board link. The file must allow public viewing.",
+    embedType: "iframe",
+    fields: [{ id: "height", label: "Height (px)", type: "number", value: 450, min: 200, max: 1200 }],
+    build: function (v) {
+      var u = http(pick(v.url));
+      if (!/figma\.com\/(?:file|design|proto|board)\//i.test(u)) return { error: "Paste a Figma file, prototype or board URL that contains /file/, /design/, /proto/ or /board/." };
+      var h = num(v, "height", 450, 200, 1200);
+      var src = "https://www.figma.com/embed?embed_host=share&url=" + q(u);
+      return { code: iframe(src, "100%", h, 'allowfullscreen'), note: "Only files shared for public viewing can be embedded. Private team files show a permission error." };
+    }
+  };
+
   /* ---------------------- news publisher link cards ---------------------- */
 
-  function newsCardPlatform(o) {
+  function brandCardPlatform(o) {
     return {
       name: o.name,
       icon: o.icon,
-      label: o.name + " article or video URL",
-      placeholder: "https://" + o.placeholderDomain + "/...",
-      hint: "Paste a public " + o.name + " article or video page URL. News publishers usually allow a branded link card rather than a framed copy of the page.",
+      label: o.label || (o.name + " page URL"),
+      placeholder: o.placeholder || ("https://" + o.placeholderDomain + "/..."),
+      hint: o.hint || ("Paste a public " + o.name + " page URL. This tool builds a branded link card, not a framed copy of the page."),
       embedType: "branded link card",
       fields: [{ id: "width", label: "Max width (px)", type: "number", value: 600, min: 280, max: 1000 }],
       build: function (v) {
@@ -547,14 +714,15 @@
         var w = num(v, "width", 600, 280, 1000);
         var href = ea(u);
         var color = o.color;
+        var cta = ea(o.cta || ("Click to open this page on " + o.name + "."));
         var code = '<div style="max-width:' + w + 'px;border:1px solid ' + color + ';border-radius:10px;overflow:hidden;background:#fff;font-family:system-ui,-apple-system,\'Segoe UI\',Roboto,sans-serif;">' +
           '<a href="' + href + '" target="_blank" rel="noopener" style="display:block;padding:16px;text-decoration:none;color:inherit;">' +
           '<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">' +
           '<span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:' + color + ';color:#fff;font-size:12px;font-weight:800;letter-spacing:.4px;">' + ea(o.abbr) + '</span>' +
           '<span style="font-size:16px;font-weight:700;color:#111;">' + ea(o.name) + '</span></div>' +
-          '<div style="font-size:14px;line-height:1.45;color:#555;">Click to read this story on ' + ea(o.name) + '.</div>' +
+          '<div style="font-size:14px;line-height:1.45;color:#555;">' + cta + '</div>' +
           '<div style="font-size:12px;line-height:1.4;color:#888;margin-top:8px;word-break:break-all;">' + href + '</div></a></div>';
-        return { code: code, note: "This is a branded link card, not a framed copy of the article. Most news publishers block full-page iframes, so the card keeps attribution clear and the link reliable." };
+        return { code: code, note: o.note || ("This is a branded link card, not a framed copy of the page. Many platforms block full-page iframes, so the card keeps attribution clear and the link reliable.") };
       }
     };
   }
@@ -580,7 +748,24 @@
     { key: "usa-today", name: "USA TODAY", domain: "usatoday.com", placeholderDomain: "usatoday.com", color: "#0099CC", abbr: "USA", icon: "fa-solid fa-newspaper", test: /usatoday\.com/i },
     { key: "washington-post", name: "Washington Post", domain: "washingtonpost.com", placeholderDomain: "washingtonpost.com", color: "#111111", abbr: "WP", icon: "fa-solid fa-landmark", test: /washingtonpost\.com/i },
     { key: "wall-street-journal", name: "Wall Street Journal", domain: "wsj.com", placeholderDomain: "wsj.com", color: "#000000", abbr: "WSJ", icon: "fa-solid fa-chart-line", test: /wsj\.com/i }
-  ].forEach(function (o) { P[o.key] = newsCardPlatform(o); });
+  ].forEach(function (o) { P[o.key] = brandCardPlatform(o); });
+
+  /* ---------------------- brand link cards ---------------------- */
+
+  [
+    { key: "adobe-xd", name: "Adobe XD", domain: "adobe.com or xd.adobe.com", placeholderDomain: "xd.adobe.com", color: "#FF61F6", abbr: "XD", icon: "fa-solid fa-pen-nib", cta: "Open this Adobe XD file or share page.", test: /(?:xd\.adobe\.com|adobe\.com\/products\/xd)/i },
+    { key: "airbnb", name: "Airbnb", domain: "airbnb.com", placeholderDomain: "airbnb.com", color: "#FF5A5F", abbr: "A", icon: "fa-solid fa-house", cta: "Open this stay or experience on Airbnb.", test: /airbnb\.[a-z.]+/i },
+    { key: "amazon", name: "Amazon", domain: "amazon.com", placeholderDomain: "amazon.com", color: "#FF9900", abbr: "a", icon: "fa-solid fa-bag-shopping", cta: "Open this product, store or list on Amazon.", test: /amazon\.[a-z.]+/i },
+    { key: "asana", name: "Asana", domain: "asana.com", placeholderDomain: "asana.com", color: "#F06A6A", abbr: "As", icon: "fa-solid fa-list-check", cta: "Open this project or task in Asana.", test: /asana\.com/i },
+    { key: "bandcamp", name: "Bandcamp", domain: "bandcamp.com", placeholderDomain: "bandcamp.com", color: "#629AA9", abbr: "BC", icon: "fa-solid fa-music", cta: "Listen to this release on Bandcamp.", test: /bandcamp\.com/i },
+    { key: "behance", name: "Behance", domain: "behance.net", placeholderDomain: "behance.net", color: "#1769FF", abbr: "B\u0113", icon: "fa-solid fa-palette", cta: "View this project on Behance.", test: /behance\.net/i },
+    { key: "bluesky", name: "Bluesky", domain: "bsky.app", placeholderDomain: "bsky.app", color: "#0285FF", abbr: "BS", icon: "fa-solid fa-comment-dots", cta: "Read this post on Bluesky.", test: /bsky\.app/i },
+    { key: "booking", name: "Booking.com", domain: "booking.com", placeholderDomain: "booking.com", color: "#003580", abbr: "B.", icon: "fa-solid fa-building", cta: "Open this property or destination on Booking.com.", test: /booking\.com/i },
+    { key: "deviantart", name: "DeviantArt", domain: "deviantart.com", placeholderDomain: "deviantart.com", color: "#05CC47", abbr: "DA", icon: "fa-solid fa-paintbrush", cta: "View this artwork on DeviantArt.", test: /deviantart\.com/i },
+    { key: "dribbble", name: "Dribbble", domain: "dribbble.com", placeholderDomain: "dribbble.com", color: "#EA4C89", abbr: "Dr", icon: "fa-solid fa-circle-nodes", cta: "View this shot or profile on Dribbble.", test: /dribbble\.com/i },
+    { key: "dropbox", name: "Dropbox", domain: "dropbox.com", placeholderDomain: "dropbox.com", color: "#0061FF", abbr: "Db", icon: "fa-solid fa-box", cta: "Open this shared file or folder on Dropbox.", test: /dropbox\.com/i },
+    { key: "etsy", name: "Etsy", domain: "etsy.com", placeholderDomain: "etsy.com", color: "#F16521", abbr: "E", icon: "fa-solid fa-store", cta: "Open this listing or shop on Etsy.", test: /etsy\.com/i }
+  ].forEach(function (o) { P[o.key] = brandCardPlatform(o); });
 
   window.EMBED_PLATFORMS = P;
 

@@ -211,7 +211,7 @@ add({
     '<div class="field"style="max-width:260px;margin-bottom:14px"><label for="ulCount">How many to generate</label><input id="ulCount"type="number"min="1"max="100"value="5"></div>' +
     '<div class="actions"><button class="btn btn-primary"type="button"id="ulGo"><i class="fa-solid fa-wand-magic-sparkles"></i>Generate</button>' +
     '<button class="rt-btn"type="button"id="ulCopy"><i class="fa-solid fa-copy"></i>Copy all</button></div>' +
-    '<div class="result-card"><div class="result-grid"><div class="result-tile"style="grid-column:1/-1"><span class="rt-label">Generated ULIDs</span><textarea id="ulOut"readonly spellcheck="false"style="min-height:140px;width:100%;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;margin-top:6px"aria-label="Generated ULIDs"></textarea></div></div></div>'),
+    '<div class="result-card"><div class="result-grid"><div class="result-tile"style="grid-column:1/-1"><span class="rt-label">Generated ULIDs</span><textarea id="ulOut"readonly spellcheck="false"style="min-height:140px;width:100%;box-sizing:border-box;background:#150f23;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;margin-top:6px"aria-label="Generated ULIDs"></textarea></div></div></div>'),
   css: '.ul-panel .rt-value{font-size:13px;line-height:1.7}',
   js: `
     var ALPH="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -292,7 +292,7 @@ add({
     '</div>' +
     '<div class="actions"><button class="btn btn-primary"type="button"id="macGo"><i class="fa-solid fa-wand-magic-sparkles"></i>Generate</button>' +
     '<button class="rt-btn"type="button"id="macCopy"><i class="fa-solid fa-copy"></i>Copy all</button></div>' +
-    '<div class="result-card"><div class="result-grid"><div class="result-tile"style="grid-column:1/-1"><span class="rt-label">MAC addresses</span><textarea id="macOut"readonly spellcheck="false"style="min-height:120px;width:100%;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;margin-top:6px"aria-label="Generated MAC addresses"></textarea></div></div></div>'),
+    '<div class="result-card"><div class="result-grid"><div class="result-tile"style="grid-column:1/-1"><span class="rt-label">MAC addresses</span><textarea id="macOut"readonly spellcheck="false"style="min-height:120px;width:100%;box-sizing:border-box;background:#150f23;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;margin-top:6px"aria-label="Generated MAC addresses"></textarea></div></div></div>'),
   css: '',
   js: `
     function rndByte(){var b=new Uint8Array(1);crypto.getRandomValues(b);return b[0];}
@@ -376,7 +376,7 @@ add({
     '</div>' +
     '<div class="actions"><button class="btn btn-primary"type="button"id="pgGo"><i class="fa-solid fa-dice"></i>Generate</button>' +
     '<button class="rt-btn"type="button"id="pgCopy"><i class="fa-solid fa-copy"></i>Copy all</button></div>' +
-    '<div class="result-card"><div class="result-grid"><div class="result-tile"style="grid-column:1/-1"><span class="rt-label">Ports</span><textarea id="pgOut"readonly spellcheck="false"style="min-height:110px;width:100%;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;margin-top:6px"aria-label="Generated ports"></textarea></div></div></div>'),
+    '<div class="result-card"><div class="result-grid"><div class="result-tile"style="grid-column:1/-1"><span class="rt-label">Ports</span><textarea id="pgOut"readonly spellcheck="false"style="min-height:110px;width:100%;box-sizing:border-box;background:#150f23;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;margin-top:6px"aria-label="Generated ports"></textarea></div></div></div>'),
   css: '',
   js: `
     function rand(min,max){var b=new Uint32Array(1);crypto.getRandomValues(b);return min+(b[0]%(max-min+1));}
@@ -452,7 +452,7 @@ add({
     '<button class="rt-btn"type="button"id="meCopy"><i class="fa-solid fa-copy"></i>Copy result</button></div>' +
     '<div class="result-card"><div class="result-grid"style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">' +
     '<div class="result-tile"><span class="rt-label">Result</span><span class="rt-value"id="meRes"style="font-size:20px">&ndash;</span></div>' +
-    '<div class="result-tile"><span class="rt-label">Valid check</span><span class="rt-value"id="meOk"style="font-size:15px;color:#6EE7B7">&ndash;</span></div>' +
+    '<div class="result-tile"><span class="rt-label">Valid check</span><span class="rt-value"id="meOk"style="font-size:15px;color:#c2ef4e">&ndash;</span></div>' +
     '</div></div><p class="proc-line"><i class="fa-solid fa-bolt"></i><span id="meProc">Ready - parsing happens in this tab.</span></p></div></div>',
   css: '.me-panel input#meExpr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}',
   js: `
@@ -657,7 +657,7 @@ add({
     '.chm-spec input{width:16px;height:16px;accent-color:var(--accent)}' +
     '.chm-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}' +
     '.chm-field span.rt-label{display:block;margin-bottom:4px}' +
-    '.chm-field input{width:100%;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}' +
+    '.chm-field input{width:100%;box-sizing:border-box;background:#150f23;border:1px solid var(--border);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}' +
     '@media(max-width:560px){.chm-fields{grid-template-columns:1fr}}',
   js: `
     function bitVal(prefix){var sum=0;["r","w","x"].forEach(function(b,i){var cb=document.getElementById(prefix+"-"+b);if(cb&&cb.checked)sum+=1<<(2-i);});return sum;}

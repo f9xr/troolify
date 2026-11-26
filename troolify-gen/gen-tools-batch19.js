@@ -297,7 +297,7 @@ add({
     tiles([['Fingerprint hash', 'bfpHash']])),
   js: `
     function run(){var s={userAgent:navigator.userAgent,language:navigator.language,languages:(navigator.languages||[]).join(","),platform:navigator.platform,screen:screen.width+"x"+screen.height,depth:screen.colorDepth,timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||""),cores:navigator.hardwareConcurrency||0,memory:navigator.deviceMemory||0,touch:"ontouchstart"in window};
-      var rows="";var str="";Object.keys(s).forEach(function(k){str+=k+"="+s[k]+";";rows+='<div style="display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span>'+k+'</span><span style="color:#93C5FD">'+String(s[k]).slice(0,60)+'</span></div>';});
+      var rows="";var str="";Object.keys(s).forEach(function(k){str+=k+"="+s[k]+";";rows+='<div style="display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span>'+k+'</span><span style="color:#c8bff0">'+String(s[k]).slice(0,60)+'</span></div>';});
       document.getElementById("bfpRows").innerHTML='<div class="rt-label">Signals</div>'+rows;
       var h=5381;for(var i=0;i<str.length;i++){h=((h<<5)+h)+str.charCodeAt(i);h=h>>>0;}
       document.getElementById("bfpHash").textContent=h.toString(16).toUpperCase();

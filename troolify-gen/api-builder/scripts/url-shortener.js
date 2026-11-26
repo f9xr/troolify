@@ -17,7 +17,7 @@ runBtn.addEventListener("click",function(){
     }
     $("results").innerHTML=
       '<div class="sh-link">'+
-      '<i class="fa-solid fa-link" style="color:#60A5FA"></i>'+
+      '<i class="fa-solid fa-link" style="color:#a99ee0"></i>'+
       '<input type="text" id="shortOut" readonly value="'+esc(lastShort)+'" aria-label="Short URL">'+
       '<button class="rt-btn" type="button" onclick="ap.copy(this)"><i class="fa-solid fa-copy"></i>Copy</button>'+
       '<button class="rt-btn" type="button" onclick="ap.open()"><i class="fa-solid fa-arrow-up-right-from-square"></i>Open</button>'+

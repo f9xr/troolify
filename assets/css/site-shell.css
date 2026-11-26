@@ -25,7 +25,7 @@
 
 .navbar.scrolled {
     padding: 0.6rem 0;
-    background: rgba(33, 37, 41, 0.7);
+    background: rgba(31,22,51, 0.7);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -53,7 +53,7 @@
     align-items: center;
     gap: 0.75rem;
     text-decoration: none;
-    color: #F8F9FA;
+    color: #ffffff;
 }
 
 .navbar .brand-logo-img {
@@ -64,7 +64,7 @@
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    filter: drop-shadow(0 4px 14px rgba(59, 130, 246, 0.35));
+    filter: drop-shadow(0 4px 14px rgba(121,98,140, 0.35));
 }
 
 .navbar .brand-text {
@@ -78,7 +78,7 @@
     font-weight: 500;
     font-size: 0.7rem;
     letter-spacing: 0.02em;
-    color: #ADB5BD;
+    color: #bdb8c0;
     margin-top: 2px;
 }
 
@@ -96,7 +96,7 @@
 }
 
 .nav-links a {
-    color: #ADB5BD;
+    color: #bdb8c0;
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 500;
@@ -104,14 +104,14 @@
 }
 
 .nav-links a:hover, .nav-links a.active {
-    color: #F8F9FA;
+    color: #ffffff;
 }
 
 .mobile-menu-btn {
     display: none;
     background: none;
     border: none;
-    color: #F8F9FA;
+    color: #ffffff;
     font-size: 1.5rem;
     cursor: pointer;
 }
@@ -141,7 +141,7 @@
 }
 
 .mobile-menu a {
-    color: #F8F9FA;
+    color: #ffffff;
     text-decoration: none;
     font-size: 1.5rem;
     font-weight: 600;
@@ -157,17 +157,17 @@
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #F8F9FA;
+    color: #ffffff;
     cursor: pointer;
     font-size: 1rem;
     transition: 0.2s ease;
 }
 .navbar .nav-search-btn:hover,
 .mobile-menu .nav-search-btn:hover {
-    background: rgba(59, 130, 246, 0.15);
-    border-color: rgba(59, 130, 246, 0.4);
-    color: #60A5FA;
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+    background: rgba(121,98,140, 0.15);
+    border-color: rgba(121,98,140, 0.4);
+    color: #a99ee0;
+    box-shadow: 0 0 15px rgba(121,98,140, 0.2);
 }
 
 /* Shell buttons (scoped so they don't override tool-page .btn styles) */
@@ -189,28 +189,28 @@
 
 .navbar .btn-primary,
 .mobile-menu .btn-primary {
-    background: linear-gradient(135deg, #3B82F6, #2563EB);
-    color: #F8F9FA;
-    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+    background: linear-gradient(135deg, #79628c, #422082);
+    color: #ffffff;
+    box-shadow: 0 4px 20px rgba(121,98,140, 0.3);
 }
 
 .navbar .btn-primary:hover,
 .mobile-menu .btn-primary:hover {
-    box-shadow: 0 6px 30px rgba(59, 130, 246, 0.5);
+    box-shadow: 0 6px 30px rgba(121,98,140, 0.5);
     transform: translateY(-2px);
-    background: linear-gradient(135deg, #60A5FA, #3B82F6);
+    background: linear-gradient(135deg, #a99ee0, #79628c);
 }
 
 .navbar .btn-nav {
-    background: rgba(59, 130, 246, 0.1);
-    color: #E9ECEF;
-    border: 1px solid rgba(59, 130, 246, 0.3);
+    background: rgba(121,98,140, 0.1);
+    color: rgba(255,255,255,.82);
+    border: 1px solid rgba(121,98,140, 0.3);
     padding: 0.5rem 1.25rem;
     font-size: 0.9rem;
 }
 .navbar .btn-nav:hover {
-    background: rgba(59, 130, 246, 0.2);
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+    background: rgba(121,98,140, 0.2);
+    box-shadow: 0 0 15px rgba(121,98,140, 0.4);
 }
 
 /* Responsive */
@@ -242,4 +242,61 @@
     .navbar .brand-text {
         font-size: 1.1rem;
     }
+}
+
+@media (max-width: 768px) {
+    .navbar,
+    .navbar.scrolled,
+    .mobile-menu,
+    .search-modal-panel,
+    .search-modal-backdrop,
+    .search-dropdown {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    .mobile-menu-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    .mobile-menu a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    .navbar .nav-search-btn,
+    .mobile-menu .nav-search-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* === Sentry design language: shell CTA polarity === */
+.navbar .btn,
+.mobile-menu .btn { border-radius: 8px; }
+.navbar .btn-primary,
+.mobile-menu .btn-primary {
+    background: #ffffff;
+    background-image: none;
+    color: #150f23;
+    box-shadow: 0 2px 8px rgba(0,0,0,.28);
+}
+.navbar .btn-primary:hover,
+.mobile-menu .btn-primary:hover {
+    background: #f0f0f0;
+    background-image: none;
+    color: #1a1a1a;
+    box-shadow: 0 4px 16px rgba(0,0,0,.32);
+    transform: translateY(-1px);
+}
+.navbar .btn-nav {
+    border-radius: 8px;
+    background: rgba(255,255,255,.08);
+    border-color: rgba(255,255,255,.22);
+    color: #ffffff;
+}
+.navbar .btn-nav:hover {
+    background: rgba(194,239,78,.12);
+    border-color: #c2ef4e;
+    color: #c2ef4e;
+    box-shadow: none;
 }

@@ -1,0 +1,100 @@
+TROOLIFY - PLANS LEFT TO DO
+Last updated: 2026-11-26
+Repo: C:\Users\inanj\OneDrive\Documents\GitHub\troolify
+
+Legend: [x] done   [ ] open   [!] blocked   (P1 high, P2 medium, P3 low)
+
+------------------------------------------------------------------
+1. DESIGN SYSTEM (DESIGN.md / Sentry language)
+------------------------------------------------------------------
+[x] Global palette migration: slate/blue -> violet canvas + violet accents
+[x] Lime keyword chips, white primary CTA on dark, blue focus ring
+[x] Radii changed to 8/12/18px, font stack now prefers Rubik
+[x] Navbar and shell recolored (site-shell.css + layout.js injected styles)
+[x] tailwind.css arbitrary color rules repaired (class names + rgb values)
+[x] Feedback form rebuilt with inline styles (no broken Tailwind arbitrary classes)
+[ ] P2  Visual QA on real mobile + tablet widths (no Chrome allowed; needs an
+        approved browser/device check). Confirm no horizontal overflow and
+        44px tap targets.
+[ ] P3  Self-host Rubik woff2 (400/500/600/700) or keep Jakarta fallback.
+        Currently Rubik is first in the stack but not served, so Jakarta renders.
+[ ] P3  Review per-tool inline <style> blocks for any remaining off-palette colors
+        (the mechanical pass touched all hex/rgba literals, but check gradients
+        and SVG fills visually).
+
+------------------------------------------------------------------
+2. SEO ARTICLES + FAQ SCHEMA
+------------------------------------------------------------------
+[x] EXIF Data Viewer article + 6-question FAQPage
+    tools/image/exif-data-viewer.html
+[x] HTML Table Generator article + 7-question FAQPage
+    tools/coding/html-table-generator.html
+[!] P1  Concrete Foundation Calculator article + 7-question FAQPage
+    tools/construction/concrete-foundation-calculator.html
+    BLOCKED: the article text was lost from context and is not in the repo or
+    temp files. Need the user to paste it again. Then run:
+    node %TEMP%\opencode\apply-article.js <page> <article.html> <cfg.json>
+[ ] P3  Spot-check all 680 pages for exactly one FAQPage and one Article block
+        after the codemod reruns (already validated on edited pages).
+
+------------------------------------------------------------------
+3. TOOL SCREENSHOT PREVIEWS (image SEO)
+------------------------------------------------------------------
+Goal: per-tool preview image used as article figure + og:image + twitter:image
++ JSON-LD image, all 636 tool pages.
+
+[x] Scope approved: all 636 tool pages, article figure with caption
+[x] sharp installed (no-save) for PNG -> WebP conversion
+[!] P1  Capture method: Chrome is NOT allowed (user directive). Need an approved
+        alternative:
+          a) user-provided screenshots, or
+          b) Playwright Firefox/WebKit (not installed; uses non-Chrome engines), or
+          c) an external screenshot service, or
+          d) skip live capture and use generated branded cards.
+[ ] P1  Capture each tool at ~1200x800, convert to WebP q80
+        -> assets/images/tool-previews/<category>/<tool>.webp
+[ ] P1  Insert <figure class="tool-preview"> after the article H2 with
+        width/height, loading="lazy", decoding="async", descriptive alt + caption.
+        Idempotent marker: data-tool-preview
+[ ] P1  Point og:image / og:image:type / og:image:alt and twitter:image at the
+        per-tool WebP; update SoftwareApplication/Article "image" in JSON-LD.
+[ ] P2  Add <image:image> entries to sitemap.xml for tool pages (declare
+        xmlns:image) so Google can index previews.
+[ ] P2  Add .tool-preview CSS (seo-article.css): rounded, bordered, caption
+        muted, full-width, mobile-safe.
+
+------------------------------------------------------------------
+4. MOBILE / PERFORMANCE
+------------------------------------------------------------------
+[x] Mobile CSS: no backdrop blur on small screens, 16px inputs, 44px controls
+[x] Marquee/hero animations disabled on mobile
+[x] Suggestion box on pages/feedback.html (mailto + clipboard, char counter)
+[ ] P2  Re-verify mobile after dashboard.css async load. The 390px screenshot
+        showed the left "Categories" sidebar stacked above the hero; this looks
+        like the dynamic dashboard.css had not applied yet, not a CSS regression.
+        Confirm on a real browser.
+
+------------------------------------------------------------------
+5. BUILD / VALIDATION
+------------------------------------------------------------------
+[x] npm run minify (HTML/JS/CSS, tools-data-slim)
+[x] node check_html.js  -> ISSUES: 0
+[x] node check_broken.js -> TOTAL BROKEN: 0
+[ ] P2  Fix minify warning:
+        html-minify skipped for tools\coding\json-escape.html
+        Parse Error: (function(){
+        The page passes check_html; inline JS is likely malformed/minified oddly.
+[ ] P2  After previews are added: re-run npm run minify, check_html, check_broken,
+        and verify all new image paths resolve.
+
+------------------------------------------------------------------
+6. NOTES / CONSTRAINTS
+------------------------------------------------------------------
+- Do not use Chrome for screenshots.
+- 703+ files were already modified before this work; do not revert unrelated diffs.
+- No commits unless explicitly requested.
+- Playwright is not installed; awwwards_* browser tools fail.
+- Temp helpers:
+    %TEMP%\opencode\apply-article.js
+    %TEMP%\opencode\sentry-migrate.js
+    %TEMP%\opencode\fix-feedback-form.js

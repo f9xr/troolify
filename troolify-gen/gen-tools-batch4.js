@@ -16,7 +16,7 @@ function add(spec) { TOOLS.push(spec); }
 /* ---- shared: read-only output textarea ---- */
 function outArea(id, label, hint) {
   return '<div class="result-card"><div class="result-grid"><div class="result-tile"style="grid-column:1/-1"><span class="rt-label">' + label + '</span>' +
-    '<textarea id="' + id + '"readonly spellcheck="false"style="min-height:220px;width:100%;box-sizing:border-box;background:#1B2028;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;margin-top:6px"aria-label="' + (hint || label) + '"placeholder="Output appears here"></textarea></div></div></div>';
+    '<textarea id="' + id + '"readonly spellcheck="false"style="min-height:220px;width:100%;box-sizing:border-box;background:#150f23;border:1px solid var(--border);color:#D1D5DB;border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;margin-top:6px"aria-label="' + (hint || label) + '"placeholder="Output appears here"></textarea></div></div></div>';
 }
 
 /* ========================================================================
@@ -332,7 +332,7 @@ add({
     '<div class="actions"><button class="btn btn-primary"type="button"id="jdGo"><i class="fa-solid fa-code-compare"></i>Diff</button>' +
     '<button class="rt-btn"type="button"id="jdCopy"><i class="fa-solid fa-copy"></i>Copy text</button></div>' +
     '<div class="result-card"><div class="result-grid"><div class="result-tile"style="grid-column:1/-1"><span class="rt-label">Differences</span><div id="jdOut"class="jd-list"style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:#D1D5DB">No differences yet.</div></div></div></div>'),
-  css: '.jd-panel .io-field textarea{min-height:150px}.jd-panel .jd-list div{white-space:pre-wrap;word-break:break-all}.jd-panel .jda{color:#4ADE80}.jd-panel .jdr{color:#F87171}.jd-panel .jdc{color:#FBBF24}',
+  css: '.jd-panel .io-field textarea{min-height:150px}.jd-panel .jd-list div{white-space:pre-wrap;word-break:break-all}.jd-panel .jda{color:#4ADE80}.jd-panel .jdr{color:#fa7faa}.jd-panel .jdc{color:#fa7faa}',
   js: `
     function fmtVal(v){var s=JSON.stringify(v);if(s===undefined)s=String(v);return s&&s.length>90?s.slice(0,87)+"...":s;}
     function walk(a,b,path,out,aLen,bLen){

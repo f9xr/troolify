@@ -2,7 +2,7 @@
 #
 # Source directory: https://embedcodesgenerator.com/tools
 # Platforms found: 931 unique
-# Built: 40 | Remaining: 891
+# Built: 60 | Remaining: 871
 #
 # Format: [status] Platform name -> tools/embed/<slug>-embed-code.html
 # Build one platform page per day from the pending list.
@@ -49,14 +49,14 @@
 [ ] Adilo -> tools/embed/adilo-embed-code.html
 [ ] Adobe -> tools/embed/adobe-embed-code.html
 [ ] Adobe Express -> tools/embed/adobe-express-embed-code.html
-[ ] Adobe XD -> tools/embed/adobe-xd-embed-code.html
+[x] Adobe XD -> tools/embed/adobe-xd-embed-code.html
 [ ] Adori Labs -> tools/embed/adori-labs-embed-code.html
 [ ] Adventr -> tools/embed/adventr-embed-code.html
 [ ] afreecaTV -> tools/embed/afreecatv-embed-code.html
 [ ] Aha.video -> tools/embed/ahavideo-embed-code.html
-[ ] Airbnb -> tools/embed/airbnb-embed-code.html
+[x] Airbnb -> tools/embed/airbnb-embed-code.html
 [ ] AirDeck -> tools/embed/airdeck-embed-code.html
-[ ] Airtable -> tools/embed/airtable-embed-code.html
+[x] Airtable -> tools/embed/airtable-embed-code.html
 [ ] ALIVE528 -> tools/embed/alive528-embed-code.html
 [ ] Allears -> tools/embed/allears-embed-code.html
 [ ] Allego -> tools/embed/allego-embed-code.html
@@ -64,7 +64,7 @@
 [ ] Alpaca Travel -> tools/embed/alpaca-travel-embed-code.html
 [ ] Altium 365 -> tools/embed/altium-365-embed-code.html
 [ ] Alugha -> tools/embed/alugha-embed-code.html
-[ ] Amazon -> tools/embed/amazon-embed-code.html
+[x] Amazon -> tools/embed/amazon-embed-code.html
 [ ] amCharts -> tools/embed/amcharts-embed-code.html
 [ ] Anchor -> tools/embed/anchor-embed-code.html
 [ ] Anchor FM -> tools/embed/anchor-fm-embed-code.html
@@ -75,7 +75,7 @@
 [ ] api.video -> tools/embed/apivideo-embed-code.html
 [ ] Apple Keynote -> tools/embed/apple-keynote-embed-code.html
 [ ] Apple Newsroom -> tools/embed/apple-newsroom-embed-code.html
-[ ] Apple Podcasts -> tools/embed/apple-podcasts-embed-code.html
+[x] Apple Podcasts -> tools/embed/apple-podcasts-embed-code.html
 [ ] Appointment Scheduling with Google Calendar -> tools/embed/appointment-scheduling-with-google-calendar-embed-code.html
 [ ] Arcade -> tools/embed/arcade-embed-code.html
 [ ] ArcGIS Online -> tools/embed/arcgis-online-embed-code.html
@@ -86,7 +86,7 @@
 [ ] Arqspin -> tools/embed/arqspin-embed-code.html
 [ ] ART19 -> tools/embed/art19-embed-code.html
 [ ] ArtStation -> tools/embed/artstation-embed-code.html
-[ ] Asana -> tools/embed/asana-embed-code.html
+[x] Asana -> tools/embed/asana-embed-code.html
 [ ] Asset TV -> tools/embed/asset-tv-embed-code.html
 [ ] audio.com -> tools/embed/audiocom-embed-code.html
 [ ] AudioBoom -> tools/embed/audioboom-embed-code.html
@@ -99,7 +99,7 @@
 [ ] Autodesk -> tools/embed/autodesk-embed-code.html
 [ ] Backtracks -> tools/embed/backtracks-embed-code.html
 [ ] Balsamiq -> tools/embed/balsamiq-embed-code.html
-[ ] Bandcamp -> tools/embed/bandcamp-embed-code.html
+[x] Bandcamp -> tools/embed/bandcamp-embed-code.html
 [ ] Bandsintown -> tools/embed/bandsintown-embed-code.html
 [ ] Bandzoogle -> tools/embed/bandzoogle-embed-code.html
 [x] BBC -> tools/embed/bbc-embed-code.html
@@ -107,13 +107,13 @@
 [ ] BeatStars -> tools/embed/beatstars-embed-code.html
 [ ] Beautiful Ai -> tools/embed/beautiful-ai-embed-code.html
 [ ] Beautiful.AI -> tools/embed/beautifulai-embed-code.html
-[ ] Behance -> tools/embed/behance-embed-code.html
+[x] Behance -> tools/embed/behance-embed-code.html
 [ ] BeOp -> tools/embed/beop-embed-code.html
 [ ] Berliner Morgenpost -> tools/embed/berliner-morgenpost-embed-code.html
 [ ] Beyonk -> tools/embed/beyonk-embed-code.html
 [ ] Big Think -> tools/embed/big-think-embed-code.html
 [ ] BILD -> tools/embed/bild-embed-code.html
-[ ] Bilibili -> tools/embed/bilibili-embed-code.html
+[x] Bilibili -> tools/embed/bilibili-embed-code.html
 [ ] Bing Maps -> tools/embed/bing-maps-embed-code.html
 [ ] BitChute -> tools/embed/bitchute-embed-code.html
 [ ] Blackfire.io -> tools/embed/blackfireio-embed-code.html
@@ -121,9 +121,9 @@
 [ ] BlogTalkRadio -> tools/embed/blogtalkradio-embed-code.html
 [x] Bloomberg -> tools/embed/bloomberg-embed-code.html
 [ ] Blossom -> tools/embed/blossom-embed-code.html
-[ ] Bluesky -> tools/embed/bluesky-embed-code.html
+[x] Bluesky -> tools/embed/bluesky-embed-code.html
 [ ] Bonzo -> tools/embed/bonzo-embed-code.html
-[ ] Booking.com -> tools/embed/booking-embed-code.html
+[x] Booking.com -> tools/embed/booking-embed-code.html
 [ ] Bookingmood -> tools/embed/bookingmood-embed-code.html
 [ ] Box -> tools/embed/box-embed-code.html
 [ ] Brainshark -> tools/embed/brainshark-embed-code.html
@@ -145,7 +145,7 @@
 [ ] Cadence13 -> tools/embed/cadence13-embed-code.html
 [ ] CalamÃ©o -> tools/embed/calamo-embed-code.html
 [ ] CalamÃ©o -> tools/embed/calameo-embed-code.html
-[ ] Calendly -> tools/embed/calendly-embed-code.html
+[x] Calendly -> tools/embed/calendly-embed-code.html
 [ ] CANAL+ -> tools/embed/canal-embed-code.html
 [ ] Cappasity -> tools/embed/cappasity-embed-code.html
 [ ] Captivate -> tools/embed/captivate-embed-code.html
@@ -184,10 +184,10 @@
 [x] CNN -> tools/embed/cnn-embed-code.html
 [ ] Coda -> tools/embed/coda-embed-code.html
 [ ] Codeit -> tools/embed/codeit-embed-code.html
-[ ] CodePen -> tools/embed/codepen-embed-code.html
+[x] CodePen -> tools/embed/codepen-embed-code.html
 [ ] Codeply -> tools/embed/codeply-embed-code.html
 [ ] Codepoints -> tools/embed/codepoints-embed-code.html
-[ ] CodeSandbox -> tools/embed/codesandbox-embed-code.html
+[x] CodeSandbox -> tools/embed/codesandbox-embed-code.html
 [ ] Collect.chat -> tools/embed/collectchat-embed-code.html
 [ ] Comcast Player -> tools/embed/comcast-player-embed-code.html
 [ ] Comedy Central -> tools/embed/comedy-central-embed-code.html
@@ -223,12 +223,12 @@
 [ ] Datawrapper -> tools/embed/datawrapper-embed-code.html
 [ ] dbdiagram.io -> tools/embed/dbdiagramio-embed-code.html
 [ ] Deepnote -> tools/embed/deepnote-embed-code.html
-[ ] Deezer -> tools/embed/deezer-embed-code.html
+[x] Deezer -> tools/embed/deezer-embed-code.html
 [ ] Democracy Now! -> tools/embed/democracy-now-embed-code.html
 [ ] Descript -> tools/embed/descript-embed-code.html
 [ ] Deseret News -> tools/embed/deseret-news-embed-code.html
 [ ] detikcom -> tools/embed/detikcom-embed-code.html
-[ ] DeviantArt -> tools/embed/deviantart-embed-code.html
+[x] DeviantArt -> tools/embed/deviantart-embed-code.html
 [ ] Diagrams.net -> tools/embed/diagrams-embed-code.html
 [ ] Diario AS -> tools/embed/diario-as-embed-code.html
 [ ] Diario del Alto AragÃ³n -> tools/embed/diario-del-alto-aragn-embed-code.html
@@ -248,9 +248,9 @@
 [ ] draw.io -> tools/embed/drawio-embed-code.html
 [ ] Dream Broker -> tools/embed/dream-broker-embed-code.html
 [ ] Dreambroker -> tools/embed/dreambroker-embed-code.html
-[ ] Dribbble -> tools/embed/dribbble-embed-code.html
+[x] Dribbble -> tools/embed/dribbble-embed-code.html
 [ ] Drift -> tools/embed/drift-embed-code.html
-[ ] Dropbox -> tools/embed/dropbox-embed-code.html
+[x] Dropbox -> tools/embed/dropbox-embed-code.html
 [ ] Dropbox Capture -> tools/embed/dropbox-capture-embed-code.html
 [ ] Dropbox Paper -> tools/embed/dropbox-paper-embed-code.html
 [ ] Dropdeck -> tools/embed/dropdeck-embed-code.html
@@ -277,7 +277,7 @@
 [ ] Esri videos -> tools/embed/esri-videos-embed-code.html
 [ ] Essential -> tools/embed/essential-embed-code.html
 [ ] EthFiddle -> tools/embed/ethfiddle-embed-code.html
-[ ] Etsy -> tools/embed/etsy-embed-code.html
+[x] Etsy -> tools/embed/etsy-embed-code.html
 [ ] Eurosport -> tools/embed/eurosport-embed-code.html
 [ ] Eventbrite -> tools/embed/eventbrite-embed-code.html
 [ ] EventLive -> tools/embed/eventlive-embed-code.html
@@ -299,7 +299,7 @@
 [ ] Fanatik -> tools/embed/fanatik-embed-code.html
 [ ] Fathom Video -> tools/embed/fathom-video-embed-code.html
 [ ] Felt -> tools/embed/felt-embed-code.html
-[ ] Figma -> tools/embed/figma-embed-code.html
+[x] Figma -> tools/embed/figma-embed-code.html
 [ ] figshare -> tools/embed/figshare-embed-code.html
 [ ] Fillout -> tools/embed/fillout-embed-code.html
 [ ] Find a COVID-19 Vaccination -> tools/embed/find-a-covid-19-vaccination-embed-code.html
