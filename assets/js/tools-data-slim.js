@@ -636,6 +636,7 @@ window.TOOLS_SLIM = [
   {"name":"Dribbble Embed Code Generator","desc":"Turn a public Dribbble link into a branded card you can preview and paste anywhere.","icon":"fa-solid fa-circle-nodes","tag":"Embed","category":"Embed","href":"tools/embed/dribbble-embed-code.html","recent":true},
   {"name":"Dropbox Embed Code Generator","desc":"Turn a public Dropbox link into a branded card you can preview and paste anywhere.","icon":"fa-solid fa-box","tag":"Embed","category":"Embed","href":"tools/embed/dropbox-embed-code.html","recent":true},
   {"name":"Etsy Embed Code Generator","desc":"Turn a public Etsy link into a branded card you can preview and paste anywhere.","icon":"fa-solid fa-store","tag":"Embed","category":"Embed","href":"tools/embed/etsy-embed-code.html","recent":true},
+  {"name":"Blogger Table of Contents Generator","desc":"Paste a Blogger post and copy a self-building table of contents snippet with nested heading links, numbering and smooth scroll.","icon":"fa-solid fa-list-ol","tag":"Blogger","category":"SEO","href":"tools/seo/blogger-toc-generator.html","recent":true},
 ];
 
 window.CATEGORIES = [

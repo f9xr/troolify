@@ -397,7 +397,7 @@
         }
         window.__TOOLS_PENDING = [cb];
         var s = document.createElement("script");
-        s.src = rootPrefix() + "assets/js/tools-data.min.js?v=f09e047b";
+        s.src = rootPrefix() + "assets/js/tools-data.min.js?v=0f931b10";
         s.onload = s.onerror = function () {
             var list = window.__TOOLS_PENDING || [];
             window.__TOOLS_PENDING = null;
@@ -1182,7 +1182,7 @@
             }
             window.__TOOLS_PENDING = [cb];
             var s = document.createElement("script");
-            s.src = prefix + "assets/js/tools-data.min.js?v=f09e047b";
+            s.src = prefix + "assets/js/tools-data.min.js?v=0f931b10";
             s.onload = s.onerror = function () {
                 var list = window.__TOOLS_PENDING || [];
                 window.__TOOLS_PENDING = null;

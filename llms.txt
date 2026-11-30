@@ -16,6 +16,7 @@ Key facts about Troolify:
 - [Code Beautifier](https://f9xr.org/troolify/tools/coding/code-beautifier.html): Turn source code into clean, colorful, self-contained HTML with syntax highlighting.
 - [Schema Markup Generator](https://f9xr.org/troolify/tools/seo/schema-markup-generator.html): Create clean JSON-LD schema markup for LocalBusiness, Product, Article, FAQPage, Event and Review.
 - [Multiline Slug Generator](https://f9xr.org/troolify/tools/seo/multiline-slug-generator.html): Convert multi-line text into SEO-friendly URL slugs with keyword optimization and stop-word removal.
+- [Blogger Table of Contents Generator](https://f9xr.org/troolify/tools/seo/blogger-toc-generator.html): Paste Blogger post HTML and copy a self-building table of contents snippet with nested heading links, numbering and smooth scroll.
 - [YouTube Timestamp Link Generator](https://f9xr.org/troolify/tools/youtube/timestamp-link-generator.html): Create clickable timestamp links and instant video-description chapters for any YouTube video.
 - [Song Length Calculator](https://f9xr.org/troolify/tools/audio/song-length-calculator.html): Calculate exact track runtime from BPM and bar repetitions.
 - [Password Generator](https://f9xr.org/troolify/tools/misc/password-generator.html): Generate strong random passwords or memorable passphrases with custom length, character sets and entropy strength.

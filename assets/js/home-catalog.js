@@ -69,12 +69,14 @@
 
     var featuredGrid = document.getElementById("featuredGrid");
     if (featuredGrid) {
-        var currentFilter = "all";
+        var currentFilter = "featured";
 
         function renderFeatured() {
+            var limit = parseInt(featuredGrid.getAttribute("data-limit"), 10);
+            if (isNaN(limit) || limit < 1) limit = 12;
             var list = tools.filter(function (t) {
                 return currentFilter === "all" ? true : !!t[currentFilter];
-            });
+            }).slice(0, limit);
             var html = "";
             list.forEach(function (t) {
                 html += buildToolCard(t);
