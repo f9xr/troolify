@@ -15,7 +15,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const BASE = 'https://f9xr.org/troolify';
-const DATE = '2026-10-10';
+const DATE_PUBLISHED = '2026-10-10';
+const DATE_MODIFIED = '2026-11-30';
 const CAT_FOLDER = 'units';
 const CAT_NAME = 'Unit Converters';
 
@@ -44,14 +45,14 @@ function buildJsonLd(reg, url, titleRaw, metaDescRaw, faqMain) {
     operatingSystem: 'Any (web browser)', featureList: reg.keywords || [],
     description: metaDescRaw,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    datePublished: DATE, dateModified: DATE,
+    datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED,
     author: { '@type': 'Organization', name: 'F9XR Development Team', url: 'https://f9xr.org/' },
     publisher: { '@type': 'Organization', name: 'Troolify', url: BASE + '/', logo: { '@type': 'ImageObject', url: BASE + '/assets/images/logo_nobg.webp', width: 1407, height: 768 } }
   };
   const article = {
     '@context': 'https://schema.org', '@type': 'Article', headline: titleRaw,
     description: metaDescRaw, image: BASE + '/assets/images/og-image.jpg',
-    datePublished: DATE, dateModified: DATE, mainEntityOfPage: url,
+    datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED, mainEntityOfPage: url,
     author: { '@type': 'Organization', name: 'F9XR Development Team', url: 'https://f9xr.org/' },
     publisher: { '@type': 'Organization', name: 'Troolify', url: BASE + '/', logo: { '@type': 'ImageObject', url: BASE + '/assets/images/logo_nobg.webp', width: 1407, height: 768 } }
   };
@@ -78,8 +79,8 @@ function buildHead(reg, url, titleAttr, descAttr, ogDescAttr, styleContent, faqM
     '<meta property="og:url"content="' + url + '">' +
     '<meta property="og:image"content="' + BASE + '/assets/images/og-image.jpg">' +
     '<meta property="og:image:width"content="1200"><meta property="og:image:height"content="630">' +
-    '<meta property="article:published_time"content="' + DATE + '">' +
-    '<meta property="article:modified_time"content="' + DATE + '">' +
+    '<meta property="article:published_time"content="' + DATE_PUBLISHED + '">' +
+    '<meta property="article:modified_time"content="' + DATE_MODIFIED + '">' +
     '<meta property="article:section"content="' + CAT_NAME + '">' +
     '<meta property="article:tag"content="' + decode(reg.tag) + '">' +
     '<meta property="article:tag"content="' + CAT_NAME + '">' +

@@ -198,7 +198,15 @@ function buildPage(p) {
 const OUT = path.join(ROOT, 'tools', 'units');
 fs.mkdirSync(OUT, { recursive: true });
 FAMS.forEach(p => {
-  fs.writeFileSync(path.join(OUT, p.file), buildPage(p), 'utf8');
+  /* Curated pages carry data-units-curated="1" on <body>. The legacy template
+     below would wipe their visible FAQ and SEO article work, so skip them.
+     Edit the page directly, or use troolify-gen/upgrade-units-heads.js. */
+  const target = path.join(OUT, p.file);
+  if (fs.existsSync(target) && /data-units-curated="1"/.test(fs.readFileSync(target, 'utf8'))) {
+    console.log('skip (curated)', 'tools/units/' + p.file);
+    return;
+  }
+  fs.writeFileSync(target, buildPage(p), 'utf8');
   console.log('wrote', 'tools/units/' + p.file);
 });
 
