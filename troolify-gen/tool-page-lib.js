@@ -223,8 +223,7 @@ function buildPage(spec) {
     '<div class="tool-meta"><span class="tool-tag"><i class="fa-solid fa-tag"></i>' + spec.tag + '</span> ' +
     '<a class="tool-cat"href="./"aria-label="Browse ' + esc(cat.name) + ' category"><i class="fa-solid fa-folder"></i>' + cat.name + '</a></div></div>' +
     '<div class="hero-box hero-qa"><h3 class="hero-box-title"><i class="fa-solid fa-bolt"></i>Quick Actions</h3>' +
-    '<div class="tool-actions"><button class="rt-btn"type="button"id="btnShare"><i class="fa-solid fa-share-nodes"></i>Share</button> ' +
-    '<button class="rt-btn"type="button"id="btnEmbed"><i class="fa-solid fa-code"></i>Embed Tool</button> ' +
+    '<div class="tool-actions">' +
     '<a class="rt-btn"href="../../pages/feedback.html"><i class="fa-solid fa-comment"></i>Feedback</a></div></div>' +
     '<div class="hero-box hero-details"><h3 class="hero-box-title"><i class="fa-solid fa-circle-info"></i>Tool Details</h3>' +
     '<div class="tool-details">' +

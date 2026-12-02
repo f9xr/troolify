@@ -271,8 +271,6 @@
                 html += '<div class="dash-rs-panel">' +
                             '<div class="panel-title"><i class="fa-solid fa-bolt"></i>Quick Actions</div>' +
                             '<div class="dash-rs-actions">' +
-                                '<button type="button" class="rt-btn" id="rsShare"><i class="fa-solid fa-share-nodes"></i>Share</button>' +
-                                '<button type="button" class="rt-btn" id="rsEmbed"><i class="fa-solid fa-code"></i>Embed Tool</button>' +
                                 '<a class="rt-btn" href="' + prefix + 'pages/feedback.html"><i class="fa-solid fa-comment"></i>Feedback</a>' +
                             '</div>' +
                         '</div>';
@@ -370,13 +368,6 @@
                     if (window.TroolifyTranslate) window.TroolifyTranslate.init();
                 });
             }
-
-            var shareBtn = document.getElementById("rsShare");
-            var embedBtn = document.getElementById("rsEmbed");
-            var originalShare = document.getElementById("btnShare");
-            var originalEmbed = document.getElementById("btnEmbed");
-            if (shareBtn && originalShare) shareBtn.addEventListener("click", function () { originalShare.click(); });
-            if (embedBtn && originalEmbed) embedBtn.addEventListener("click", function () { originalEmbed.click(); });
         });
     }
 
@@ -891,8 +882,9 @@
         // index pages. Tool *leaf* pages skip it to save ~88 external image
         // requests and focus the page on the tool itself.
         var pageLeaf =
-            body.getAttribute("data-layout") === "tool" &&
-            !/index\.html$/i.test(window.location.pathname);
+            (body.getAttribute("data-layout") === "tool" &&
+                !/index\.html$/i.test(window.location.pathname)) ||
+            body.getAttribute("data-layout") === "error";
 
         if (pageLeaf) {
             /* Tool leaf page: CTA + nav + footer, but no "Featured On" marquee

@@ -22,7 +22,7 @@ const fs = require("fs");
 const path = require("path");
 
 const REPO = path.resolve(__dirname, "../..");
-const DATE = "2026-09-19";
+const DATE = "2026-11-30";
 const BASE = "https://f9xr.org/troolify";
 
 function esc(s) {
@@ -303,7 +303,7 @@ function page(cfg, scriptSrc) {
       ] } },
     { data: {
       "@context": "https://schema.org", "@type": "SoftwareApplication", name: cfg.name,
-      url: canonical, applicationCategory: "UtilitiesApplication", applicationSubCategory: cfg.catFolder,
+      url: canonical, image: BASE + "/assets/images/og-image.jpg", applicationCategory: "UtilitiesApplication", applicationSubCategory: cfg.catFolder,
       operatingSystem: "Any (web browser)", featureList: (cfg.features || []).concat(["Powered by a public web API"]),
       description: cfg.desc,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -383,8 +383,6 @@ function page(cfg, scriptSrc) {
     '          <a class="tool-cat" href="./index.html" aria-label="Browse ' + esc(cfg.catLabel) + '"><i class="fa-solid fa-folder"></i>' + esc(cfg.catLabel) + "</a>\n        </div>\n      </div>\n" +
     '      <div class="hero-box hero-qa"><h3 class="hero-box-title"><i class="fa-solid fa-bolt"></i>Quick Actions</h3>\n' +
     '        <div class="tool-actions">\n' +
-    '          <button class="rt-btn" type="button" id="btnShare"><i class="fa-solid fa-share-nodes"></i>Share</button>\n' +
-    '          <button class="rt-btn" type="button" id="btnEmbed"><i class="fa-solid fa-code"></i>Embed Tool</button>\n' +
     '          <a class="rt-btn" href="../../pages/feedback.html"><i class="fa-solid fa-comment"></i>Feedback</a>\n' +
     "        </div>\n      </div>\n" +
     '      <div class="hero-box hero-details"><h3 class="hero-box-title"><i class="fa-solid fa-circle-info"></i>Tool Details</h3>\n' +

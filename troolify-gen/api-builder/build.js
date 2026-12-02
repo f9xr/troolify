@@ -40,6 +40,11 @@ function main() {
   const failures = [];
   let built = 0;
   targets.forEach(function (c) {
+    const out = path.join(__dirname, "../../tools", c.folder, c.slug + ".html");
+    if (fs.existsSync(out) && /data-api-curated="1"/.test(fs.readFileSync(out, "utf8"))) {
+      console.log("skip (curated) " + c.slug);
+      return;
+    }
     try {
       build(c);
       built++;
